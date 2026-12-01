@@ -1,0 +1,3422 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Музыкальный Адвент-Календарь: Путь к Фудзияме</title>
+  <style>
+    /* =========================================================================
+       1. BASE RESET & INSTANT 0ms PAINT (ZERO EXTERNAL DEPENDENCIES)
+       ========================================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :root {
+      --bg-deep: #090e1d;
+      --bg-panel: rgba(12, 18, 36, 0.94);
+      --bg-panel-soft: rgba(15, 23, 44, 0.92);
+      --gold: #fbbf24;
+      --gold-light: #fef08a;
+      --crimson: #e11d48;
+      --sakura: #fda4af;
+      --text-main: #f6efe2;
+      --text-muted: #94a3b8;
+      --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-serif: Georgia, 'Times New Roman', 'Palatino Linotype', serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      --r-common: #2dd4bf;
+      --r-rare: #38bdf8;
+      --r-epic: #c084fc;
+      --r-legendary: #fbbf24;
+      --r-mythic: #fb7185;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background-color: #090e1d;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      outline: none;
+      background: none;
+      color: inherit;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    button:active:not(:disabled),
+    a.btn-yandex:active,
+    a.btn-primary-gold:active,
+    a.catalog-ym-btn:active {
+      transform: scale(0.96);
+    }
+
+    input, textarea {
+      font-family: inherit;
+      color: var(--text-main);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =========================================================================
+       2. LIGHTWEIGHT UKIYO-E MT. FUJI SCENE & OPTIMIZED CANVAS
+       ========================================================================= */
+    .ukiyoe-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background: linear-gradient(180deg, #0b1026 0%, #201538 45%, #341b35 72%, #090e1d 100%);
+    }
+
+    .ukiyoe-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    #fxCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* Safety Error Banner */
+    #globalErrorBanner {
+      position: fixed;
+      top: 10px;
+      left: 12px;
+      right: 12px;
+      z-index: 9999;
+      background: rgba(159, 18, 57, 0.96);
+      border: 1px solid #fda4af;
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 12px;
+      color: #fff1f2;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
+      display: none;
+    }
+
+    /* =========================================================================
+       3. PRE-ENTRY LOADING MENU (#preEntryMenu) - VISIBLE AT 0ms
+       ========================================================================= */
+    #preEntryMenu {
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 14px calc(24px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .pre-card {
+      width: 100%;
+      max-width: 440px;
+      background: linear-gradient(180deg, rgba(13, 20, 40, 0.94) 0%, rgba(9, 14, 29, 0.96) 100%);
+      border: 1.5px solid rgba(251, 191, 36, 0.55);
+      border-radius: 26px;
+      padding: 22px 18px 20px;
+      box-shadow: 0 22px 52px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(254, 240, 138, 0.24);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .hanko-crest {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #e11d48 0%, #9f1239 58%, #78350f 100%);
+      border: 2px solid rgba(253, 224, 71, 0.88);
+      box-shadow: 0 0 22px rgba(225, 29, 72, 0.5), inset 0 2px 6px rgba(254, 240, 138, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 800;
+      color: #fef3c7;
+      margin-bottom: 12px;
+      letter-spacing: 0.04em;
+    }
+
+    .pre-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 700;
+      color: #fef3c7;
+      line-height: 1.18;
+    }
+
+    .pre-subtitle {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--sakura);
+      letter-spacing: 0.04em;
+      margin-top: 5px;
+      margin-bottom: 16px;
+    }
+
+    .pre-box {
+      width: 100%;
+      background: rgba(7, 11, 23, 0.92);
+      border: 1px solid rgba(251, 191, 36, 0.32);
+      border-radius: 18px;
+      padding: 13px 12px;
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+    .pre-status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .pre-status-text {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #fef3c7;
+      line-height: 1.3;
+    }
+
+    .pre-percent {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: #0f172a;
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      overflow: hidden;
+      margin-bottom: 7px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #e11d48 0%, #f59e0b 55%, #fde047 100%);
+      transition: width 0.25s ease;
+    }
+
+    .pre-total {
+      font-size: 11px;
+      font-weight: 600;
+      color: #6ee7b7;
+      margin-bottom: 10px;
+    }
+
+    .artists-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .artist-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+      padding: 6px 8px;
+      border-radius: 10px;
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      font-size: 10.5px;
+      color: #e2e8f0;
+    }
+
+    .artist-chip.done { border-color: rgba(16, 185, 129, 0.5); }
+    .artist-chip.fail { border-color: rgba(244, 63, 94, 0.5); }
+
+    .artist-chip-name {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .artist-chip-badge {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 800;
+      flex-shrink: 0;
+      color: #94a3b8;
+    }
+
+    .artist-chip-badge.ok { color: #34d399; }
+    .artist-chip-badge.loading { color: #fbbf24; }
+    .artist-chip-badge.err { color: #fb7185; }
+
+    .btn-primary-gold {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 16px;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #090d16;
+      background: linear-gradient(90deg, #f59e0b 0%, #fde047 50%, #fbbf24 100%);
+      border: 1px solid #fef08a;
+      box-shadow: 0 6px 20px rgba(251, 191, 36, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      text-align: center;
+    }
+
+    .btn-primary-gold:disabled {
+      background: #1e293b;
+      border-color: #334155;
+      color: #94a3b8;
+      box-shadow: none;
+      opacity: 0.78;
+      cursor: not-allowed;
+    }
+
+    .pre-secondary-row {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .btn-secondary-pill {
+      align-self: center;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: #0f172a;
+      border: 1px solid rgba(251, 191, 36, 0.38);
+      color: #fef3c7;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .pre-error-box {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(136, 19, 55, 0.45);
+      border: 1px solid rgba(251, 113, 133, 0.58);
+      font-size: 11px;
+      color: #fecdd3;
+      line-height: 1.4;
+      text-align: center;
+    }
+
+    .pre-error-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    /* =========================================================================
+       4. MAIN CALENDAR SCREEN (#calendarScreen) - NO BLUR FOR 60FPS SCROLL
+       ========================================================================= */
+    #calendarScreen {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 0 12px calc(36px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      padding: 10px 0 8px;
+      background: linear-gradient(180deg, rgba(9, 14, 29, 0.98) 0%, rgba(9, 14, 29, 0.9) 82%, rgba(9, 14, 29, 0) 100%);
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 8px 10px;
+      border-radius: 18px;
+      background: rgba(12, 18, 36, 0.96);
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
+    }
+
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .mini-crest {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, #e11d48 0%, #9f1239 60%, #78350f 100%);
+      border: 1.5px solid rgba(253, 224, 71, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 14px;
+      font-weight: 800;
+      color: #fef3c7;
+    }
+
+    .opened-pill {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--gold-light);
+      white-space: nowrap;
+      padding: 5px 9px;
+      border-radius: 10px;
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .nav-btn {
+      padding: 7px 9px;
+      border-radius: 12px;
+      background: #131d38;
+      border: 1px solid rgba(251, 191, 36, 0.36);
+      color: #fef3c7;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .nav-btn-icon {
+      padding: 7px 10px;
+      font-size: 13px;
+    }
+
+    .countdown-bar {
+      margin-top: 7px;
+      padding: 6px 12px;
+      border-radius: 12px;
+      background: rgba(12, 18, 36, 0.92);
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #fde68a;
+      font-family: var(--font-mono);
+    }
+
+    /* =========================================================================
+       5. 31 WOODEN EMA PLAQUES (3 COLUMNS, 31ST CENTERED IN COL 2)
+       ========================================================================= */
+    .ema-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 11px 9px;
+      margin-top: 12px;
+    }
+
+    .ema-plaque {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      border-radius: 14px 14px 12px 12px;
+      background: linear-gradient(165deg, #4f2f1c 0%, #361e12 52%, #24130b 100%);
+      border: 1.5px solid rgba(251, 191, 36, 0.48);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(254, 240, 138, 0.22);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 6px;
+      contain: layout style paint;
+    }
+
+    /* Special centered 31st Finale Plaque */
+    .ema-plaque.day-31 {
+      grid-column: 2;
+      border: 2px solid #fde047;
+      box-shadow: 0 0 18px rgba(251, 191, 36, 0.42), 0 8px 18px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Crimson Kumihimo Cord Knot */
+    .ema-plaque::before {
+      content: '';
+      position: absolute;
+      top: 5px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fde047 0%, #e11d48 65%, #7f1d1d 100%);
+      z-index: 4;
+    }
+
+    .ema-plaque.locked {
+      opacity: 0.72;
+      border-color: rgba(148, 163, 184, 0.35);
+    }
+
+    .ema-plaque.available {
+      border-color: rgba(253, 224, 71, 0.88);
+      box-shadow: 0 0 14px rgba(251, 191, 36, 0.3), 0 6px 14px rgba(0, 0, 0, 0.6);
+    }
+
+    .ema-day-num {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 800;
+      color: #fef3c7;
+      line-height: 1;
+      margin-top: 8px;
+      text-shadow: 0 2px 5px rgba(0, 0, 0, 0.75);
+      z-index: 3;
+    }
+
+    .ema-jp-num {
+      font-family: var(--font-serif);
+      font-size: 12px;
+      font-weight: 700;
+      color: #fda4af;
+      margin-top: 4px;
+      z-index: 3;
+    }
+
+    .ema-lock-badge {
+      position: absolute;
+      bottom: 6px;
+      right: 7px;
+      font-size: 12px;
+      opacity: 0.88;
+      z-index: 3;
+    }
+
+    /* Opened Plaque: Full-Bleed Album Cover + Rarity Border Glow */
+    .ema-plaque.opened {
+      background: #0b1021;
+      padding: 0;
+    }
+
+    .ema-plaque.opened::before {
+      display: none;
+    }
+
+    .ema-cover-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+    }
+
+    .ema-cover-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7, 11, 23, 0.56) 0%, rgba(7, 11, 23, 0.06) 46%, rgba(7, 11, 23, 0.9) 100%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 6px;
+      text-align: left;
+    }
+
+    .ema-opened-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .ema-opened-day {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #fef3c7;
+      background: rgba(7, 11, 23, 0.78);
+      padding: 2px 6px;
+      border-radius: 999px;
+    }
+
+    .ema-opened-kanji {
+      font-family: var(--font-serif);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 5px;
+      border-radius: 6px;
+      background: rgba(7, 11, 23, 0.82);
+    }
+
+    .ema-opened-title {
+      font-size: 10px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.2;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+    }
+
+    /* Crisp Rarity Edge Borders */
+    .ema-plaque.rarity-common {
+      border: 2px solid var(--r-common);
+      box-shadow: 0 0 12px rgba(45, 212, 191, 0.55);
+    }
+    .ema-plaque.rarity-rare {
+      border: 2px solid var(--r-rare);
+      box-shadow: 0 0 13px rgba(56, 189, 248, 0.6);
+    }
+    .ema-plaque.rarity-epic {
+      border: 2px solid var(--r-epic);
+      box-shadow: 0 0 14px rgba(192, 132, 252, 0.65);
+    }
+    .ema-plaque.rarity-legendary {
+      border: 2px solid var(--r-legendary);
+      box-shadow: 0 0 16px rgba(251, 191, 36, 0.72);
+    }
+    .ema-plaque.rarity-mythic {
+      border: 2px solid var(--r-mythic);
+      box-shadow: 0 0 18px rgba(251, 113, 133, 0.82), 0 0 8px rgba(251, 191, 36, 0.65);
+    }
+
+    @keyframes shakeLocked {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-5px); }
+      40% { transform: translateX(5px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+
+    .ema-plaque.shake {
+      animation: shakeLocked 0.34s ease;
+    }
+
+    /* =========================================================================
+       6. MODALS (FAST OVERLAY, SCROLLABLE, SAFE-AREA BOTTOM PADDING)
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(4, 7, 16, 0.86);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      max-height: 88vh;
+      max-height: 88dvh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      background: linear-gradient(180deg, #111a34 0%, #090e1f 100%);
+      border: 1.5px solid rgba(251, 191, 36, 0.55);
+      border-radius: 24px;
+      padding: 16px 16px calc(24px + env(safe-area-inset-bottom, 0px));
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.88);
+      position: relative;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .modal-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+    }
+
+    .modal-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(7, 11, 23, 0.9);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fef3c7;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      color: #e2e8f0;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Track Modal Details */
+    .track-cover-wrap {
+      width: 158px;
+      height: 158px;
+      margin: 4px auto 12px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 2.5px solid var(--gold);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.7);
+      background: #0f172a;
+      flex-shrink: 0;
+    }
+
+    .track-cover-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .track-title {
+      margin: 0;
+      text-align: center;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: #fef3c7;
+      line-height: 1.22;
+    }
+
+    .track-artist {
+      text-align: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--sakura);
+      margin-top: 4px;
+      margin-bottom: 12px;
+    }
+
+    .track-quote-box {
+      background: rgba(7, 11, 23, 0.82);
+      border: 1px solid rgba(251, 191, 36, 0.25);
+      border-radius: 14px;
+      padding: 10px 12px;
+      text-align: center;
+      margin-bottom: 13px;
+    }
+
+    .track-quote {
+      font-style: italic;
+      font-size: 12.5px;
+      color: #e2e8f0;
+      line-height: 1.4;
+    }
+
+    .track-chance {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-top: 5px;
+    }
+
+    /* HTML5 Audio Player */
+    .player-box {
+      background: rgba(7, 11, 23, 0.9);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .player-top {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin-bottom: 10px;
+    }
+
+    .play-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, #f59e0b 0%, #e11d48 100%);
+      color: #ffffff;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 14px rgba(225, 29, 72, 0.4);
+    }
+
+    .player-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .player-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #fef3c7;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .player-sub {
+      font-size: 11px;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+
+    .seek-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #cbd5e1;
+    }
+
+    .range-slider {
+      flex: 1;
+      accent-color: #fbbf24;
+      cursor: pointer;
+    }
+
+    .volume-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 11.5px;
+      color: #94a3b8;
+    }
+
+    .volume-row input {
+      width: 120px;
+      accent-color: #fbbf24;
+    }
+
+    /* Golden Yandex Music Button */
+    .btn-yandex {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #1b170b 0%, #2d230a 100%);
+      border: 1.5px solid #fbbf24;
+      color: #fef3c7;
+      text-decoration: none;
+      margin-bottom: 10px;
+    }
+
+    .ym-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: #ffcc00;
+      color: #090d16;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 14px;
+    }
+
+    .ym-text {
+      flex: 1;
+      min-width: 0;
+      text-align: left;
+    }
+
+    .ym-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #fef08a;
+    }
+
+    .ym-sub {
+      font-size: 11px;
+      color: #cbd5e1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .action-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .btn-action-sm {
+      padding: 11px 6px;
+      border-radius: 13px;
+      background: #0f172a;
+      border: 1px solid rgba(251, 191, 36, 0.36);
+      color: #fef3c7;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    /* Catalog Modal (Artist Chips + Search) */
+    .filter-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #070b17;
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      font-size: 12.5px;
+      margin-bottom: 10px;
+    }
+
+    .artist-chips-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .artist-chips-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-chip {
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: #0f172a;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      color: #cbd5e1;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .filter-chip.active {
+      background: rgba(251, 191, 36, 0.2);
+      border-color: #fbbf24;
+      color: #fef08a;
+    }
+
+    .catalog-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .catalog-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px;
+      border-radius: 14px;
+      background: #070b17;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+    }
+
+    .catalog-thumb {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: #1e293b;
+    }
+
+    .catalog-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .catalog-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #fef3c7;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .catalog-sub {
+      font-size: 11px;
+      color: #94a3b8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .catalog-play-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(251, 191, 36, 0.18);
+      border: 1px solid rgba(251, 191, 36, 0.5);
+      color: #fde047;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .catalog-ym-btn {
+      height: 34px;
+      padding: 0 8px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #251d09 0%, #3a2b09 100%);
+      border: 1px solid rgba(251, 191, 36, 0.72);
+      color: #fde047;
+      font-size: 11px;
+      font-weight: 800;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Summary Modal */
+    .summary-section-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--gold);
+      margin: 12px 0 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+    }
+
+    .stat-card {
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: #070b17;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11.5px;
+    }
+
+    /* Replacement Code, Share, Copy & Postcard Modals */
+    .code-hint {
+      font-size: 12px;
+      color: #cbd5e1;
+      line-height: 1.45;
+      margin-bottom: 12px;
+    }
+
+    .code-input {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: #070b17;
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      margin-bottom: 10px;
+    }
+
+    .code-feedback {
+      font-size: 12px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      margin-top: 10px;
+      background: #0f172a;
+      border: 1px solid rgba(251, 191, 36, 0.38);
+      color: #fef3c7;
+      line-height: 1.4;
+    }
+
+    .share-preview-box {
+      width: 100%;
+      min-height: 110px;
+      max-height: 200px;
+      overflow-y: auto;
+      padding: 12px;
+      border-radius: 14px;
+      background: #070b17;
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      color: #f6efe2;
+      font-size: 12px;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      margin-bottom: 12px;
+      resize: none;
+    }
+
+    .modal-stack-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .btn-action-wide {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: #0f172a;
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      color: #fef3c7;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .postcard-preview-wrap {
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1.5px solid rgba(251, 191, 36, 0.55);
+      background: #070b17;
+      margin-bottom: 10px;
+    }
+
+    .postcard-preview-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .postcard-hint {
+      font-size: 11.5px;
+      color: #cbd5e1;
+      text-align: center;
+      line-height: 1.4;
+      margin-bottom: 12px;
+    }
+
+    /* Toast Notification */
+    #toastBox {
+      position: fixed;
+      bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 300;
+      background: rgba(10, 15, 31, 0.96);
+      border: 1px solid rgba(251, 191, 36, 0.65);
+      color: #fef3c7;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.7);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    #toastBox.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <!-- Safety Error Banner -->
+  <div id="globalErrorBanner"></div>
+
+  <!-- =========================================================================
+       UKIYO-E MT. FUJI + CRIMSON MOON + TORII GATE BACKDROP (0ms PAINT)
+       ========================================================================= -->
+  <div class="ukiyoe-backdrop" aria-hidden="true">
+    <svg class="ukiyoe-svg" viewBox="0 0 800 1200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0b1026" />
+          <stop offset="42%" stop-color="#221738" />
+          <stop offset="72%" stop-color="#3a1d3a" />
+          <stop offset="100%" stop-color="#090e1d" />
+        </linearGradient>
+        <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fb7185" stop-opacity="0.92" />
+          <stop offset="48%" stop-color="#e11d48" stop-opacity="0.38" />
+          <stop offset="100%" stop-color="#e11d48" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="fujiGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#293660" />
+          <stop offset="100%" stop-color="#0d152e" />
+        </linearGradient>
+      </defs>
+      <rect width="800" height="1200" fill="url(#skyGrad)" />
+      <!-- Crimson Winter Moon -->
+      <circle cx="400" cy="270" r="195" fill="url(#moonGlow)" />
+      <circle cx="400" cy="270" r="78" fill="#e11d48" opacity="0.9" />
+      <!-- Distant Clouds -->
+      <path d="M0 440 Q200 410 400 445 T800 435 L800 520 L0 520 Z" fill="#1b1b3a" opacity="0.62" />
+      <!-- Mt. Fuji Silhouette -->
+      <path d="M40 820 L335 455 Q400 430 465 455 L760 820 Z" fill="url(#fujiGrad)" />
+      <!-- Mt. Fuji Snow Cap -->
+      <path d="M335 455 Q400 430 465 455 L525 530 L470 508 L430 538 L400 505 L365 538 L325 510 L275 532 Z" fill="#f8fafc" opacity="0.92" />
+      <!-- Lake Reflection -->
+      <rect x="0" y="815" width="800" height="385" fill="#090e1d" opacity="0.92" />
+      <ellipse cx="400" cy="870" rx="180" ry="18" fill="#fbbf24" opacity="0.16" />
+      <!-- Red Torii Gate -->
+      <g transform="translate(270, 690)" opacity="0.9">
+        <path d="M-10 10 Q130 -12 270 10 L260 28 Q130 12 0 28 Z" fill="#be123c" />
+        <rect x="18" y="42" width="224" height="14" rx="4" fill="#9f1239" />
+        <rect x="46" y="20" width="20" height="145" fill="#9f1239" />
+        <rect x="194" y="20" width="20" height="145" fill="#9f1239" />
+        <rect x="118" y="20" width="24" height="28" fill="#7f1d1d" />
+        <rect x="122" y="24" width="16" height="20" fill="#fbbf24" opacity="0.88" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- Optimized Particle Canvas (Snow, Sakura, 4 Lanterns; Auto-Pauses) -->
+  <canvas id="fxCanvas"></canvas>
+
+  <!-- =========================================================================
+       PRE-ENTRY LOADING MENU (#preEntryMenu) - VISIBLE AT 0ms
+       ========================================================================= -->
+  <section id="preEntryMenu">
+    <div class="pre-card">
+      <div class="hanko-crest">富士</div>
+      <h1 class="pre-title">Путь к Фудзияме</h1>
+      <div class="pre-subtitle">Музыкальный Адвент-Календарь • Декабрь</div>
+
+      <div class="pre-box">
+        <div class="pre-status-row">
+          <div id="preStatusText" class="pre-status-text">Подготовка загрузки треков (0 / 10)...</div>
+          <div id="prePercent" class="pre-percent">0%</div>
+        </div>
+        <div class="progress-track">
+          <div id="preProgressFill" class="progress-fill"></div>
+        </div>
+        <div id="preTotalCount" class="pre-total">Загружено: 0 треков (обложка + аудио)</div>
+        <div id="preArtistsGrid" class="artists-grid">
+          <div class="artist-chip"><span class="artist-chip-name">Три дня дождя</span><span class="artist-chip-badge loading">⏳</span></div>
+          <div class="artist-chip"><span class="artist-chip-name">playingtheangel</span><span class="artist-chip-badge loading">⏳</span></div>
+          <div class="artist-chip"><span class="artist-chip-name">МУККА</span><span class="artist-chip-badge loading">⏳</span></div>
+          <div class="artist-chip"><span class="artist-chip-name">pyrokinesis</span><span class="artist-chip-badge loading">⏳</span></div>
+          <div class="artist-chip"><span class="artist-chip-name">гнилаялирика</span><span class="artist-chip-badge loading">⏳</span></div>
+          <div class="artist-chip"><span class="artist-chip-name">Pepel Nahudi</span><span class="artist-chip-badge loading">⏳</span></div>
+          <div class="artist-chip"><span class="artist-chip-name">Нервы</span><span class="artist-chip-badge loading">⏳</span></div>
+          <div class="artist-chip"><span class="artist-chip-name">тринадцать карат</span><span class="artist-chip-badge loading">⏳</span></div>
+          <div class="artist-chip"><span class="artist-chip-name">aikko</span><span class="artist-chip-badge loading">⏳</span></div>
+          <div class="artist-chip"><span class="artist-chip-name">Джизус</span><span class="artist-chip-badge loading">⏳</span></div>
+        </div>
+      </div>
+
+      <button id="enterCalendarBtn" type="button" class="btn-primary-gold" disabled>
+        Ожидание загрузки всех треков...
+      </button>
+
+      <div class="pre-secondary-row">
+        <button id="refreshPoolBtn" type="button" class="btn-secondary-pill hidden">
+          🔄 Обновить базу
+        </button>
+
+        <div id="preErrorBox" class="pre-error-box hidden">
+          <div>Не удалось загрузить треки с обложкой и аудио. Проверьте интернет.</div>
+          <div style="margin-top:4px; color:#fde68a;">Если возникла ошибка, вам пришлют код для замены ячеек.</div>
+          <div class="pre-error-actions">
+            <button id="preRetryBtn" type="button" class="btn-action-sm">🔄 Повторить</button>
+            <button id="preCodeBtn" type="button" class="btn-action-sm">🔑 Код замены</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       MAIN CALENDAR SCREEN (#calendarScreen)
+       ========================================================================= -->
+  <main id="calendarScreen" class="hidden">
+    <header class="sticky-header">
+      <div class="top-bar">
+        <div class="top-left">
+          <button id="backToPreBtn" type="button" class="mini-crest" title="Меню загрузки">富士</button>
+          <div class="opened-pill"><span id="openedCount">0</span>/31</div>
+        </div>
+        <div class="top-actions">
+          <button id="openCodeBtn" type="button" class="nav-btn nav-btn-icon" title="Код замены">🔑</button>
+          <button id="openCatalogBtn" type="button" class="nav-btn">📜 Каталог</button>
+          <button id="openSummaryBtn" type="button" class="nav-btn">🏮 Итоги</button>
+        </div>
+      </div>
+      <div id="countdownBar" class="countdown-bar">⏳ Загрузка таймера...</div>
+    </header>
+
+    <section id="emaGrid" class="ema-grid" aria-label="Адвент-календарь на 31 день"></section>
+  </main>
+
+  <!-- =========================================================================
+       TRACK MODAL (#trackModal)
+       ========================================================================= -->
+  <div id="trackModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-badges">
+          <span id="tmDayBadge" class="modal-pill">1 Декабря</span>
+          <span id="tmRarityBadge" class="modal-pill">並 Обычная</span>
+        </div>
+        <button id="closeTrackModal" type="button" class="modal-close">✕</button>
+      </div>
+
+      <div id="tmCoverWrap" class="track-cover-wrap">
+        <img id="tmCoverImg" src="" alt="Обложка трека" decoding="async" />
+      </div>
+
+      <h2 id="tmTitle" class="track-title">Название трека</h2>
+      <div id="tmArtist" class="track-artist">Исполнитель</div>
+
+      <div class="track-quote-box">
+        <div id="tmQuote" class="track-quote">«Музыка согревает зимнюю дорогу к вершине Фудзи.»</div>
+        <div id="tmChance" class="track-chance">Шанс редкости: 40%</div>
+      </div>
+
+      <div class="player-box">
+        <div class="player-top">
+          <button id="tmPlayBtn" type="button" class="play-btn">▶</button>
+          <div class="player-meta">
+            <div class="player-label">Превью трека (30 сек)</div>
+            <div class="player-sub">Официальное аудио • Нажмите ▶</div>
+          </div>
+        </div>
+        <div class="seek-row">
+          <span id="tmCurTime">0:00</span>
+          <input id="tmSeekBar" type="range" min="0" max="100" value="0" class="range-slider" />
+          <span id="tmDurTime">0:30</span>
+        </div>
+        <div class="volume-row">
+          <span>🔊 Громкость</span>
+          <input id="tmVolumeBar" type="range" min="0" max="1" step="0.05" value="0.85" />
+        </div>
+      </div>
+
+      <a id="ymLinkBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-yandex">
+        <div class="ym-icon">ЯМ</div>
+        <div class="ym-text">
+          <div class="ym-title">Слушать в Яндекс Музыке</div>
+          <div id="tmYandexSub" class="ym-sub">Открыть полную версию</div>
+        </div>
+        <span style="color:#fbbf24; font-weight:800; font-size:16px;">↗</span>
+      </a>
+
+      <div class="action-grid-3">
+        <button id="tmCopyBtn" type="button" class="btn-action-sm">📋 Копировать</button>
+        <button id="tmShareTgBtn" type="button" class="btn-action-sm">✈️ В Telegram</button>
+        <button id="tmPngBtn" type="button" class="btn-action-sm">🖼️ Открытка PNG</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       CATALOG MODAL (#catalogModal)
+       ========================================================================= -->
+  <div id="catalogModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span class="modal-pill">📜 Каталог (<span id="catCount">0</span>)</span>
+        <button id="closeCatalogModal" type="button" class="modal-close">✕</button>
+      </div>
+
+      <input id="catSearch" type="text" class="filter-input" placeholder="Поиск трека или исполнителя..." />
+      <div id="catArtistChips" class="artist-chips-bar"></div>
+      <div id="catalogList" class="catalog-list"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       SUMMARY MODAL (#summaryModal)
+       ========================================================================= -->
+  <div id="summaryModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span class="modal-pill">🏮 Итоги пути: <span id="sumOpened">0</span>/31</span>
+        <button id="closeSummaryModal" type="button" class="modal-close">✕</button>
+      </div>
+
+      <div class="summary-section-title">По редкостям</div>
+      <div id="sumRarityGrid" class="stat-grid"></div>
+
+      <div class="summary-section-title">По исполнителям (Шанс 10%)</div>
+      <div id="sumArtistGrid" class="stat-grid"></div>
+
+      <div style="margin-top:16px;">
+        <button id="sumShareTgBtn" type="button" class="btn-primary-gold">
+          ✈️ Поделиться итогами в Telegram
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       REPLACEMENT CODE MODAL (#codeModal)
+       ========================================================================= -->
+  <div id="codeModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span class="modal-pill">🔑 Код замены</span>
+        <button id="closeCodeModal" type="button" class="modal-close">✕</button>
+      </div>
+
+      <div class="code-hint">
+        Если возникла ошибка, вам пришлют код для замены ячеек. Введите полученный код ниже и нажмите «Применить».
+      </div>
+
+      <input id="codeInput" type="text" class="code-input" placeholder="Введите код замены..." autocomplete="off" />
+      <button id="applyCodeBtn" type="button" class="btn-primary-gold">Применить код</button>
+      <div id="codeFeedback" class="code-feedback hidden"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       SHARE MODAL (#shareModal)
+       ========================================================================= -->
+  <div id="shareModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span class="modal-pill">✈️ Поделиться в Telegram</span>
+        <button id="closeShareModal" type="button" class="modal-close">✕</button>
+      </div>
+      <div id="sharePreviewText" class="share-preview-box"></div>
+      <div class="modal-stack-btns">
+        <a id="shareTgDirectLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary-gold">
+          ✈️ Открыть Telegram ↗
+        </a>
+        <button id="shareNativeBtn" type="button" class="btn-action-wide">
+          📤 Системное меню (Поделиться)
+        </button>
+        <button id="shareCopyBtn" type="button" class="btn-action-wide">
+          📋 Скопировать текст
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       COPY FALLBACK MODAL (#copyFallbackModal)
+       ========================================================================= -->
+  <div id="copyFallbackModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span class="modal-pill">📋 Копирование текста</span>
+        <button id="closeCopyFallbackModal" type="button" class="modal-close">✕</button>
+      </div>
+      <div class="code-hint">
+        Автокопирование ограничено браузером. Выделите и скопируйте текст ниже вручную:
+      </div>
+      <textarea id="copyFallbackTextarea" class="share-preview-box" readonly></textarea>
+      <button id="copyFallbackSelectBtn" type="button" class="btn-primary-gold">
+        Выделить весь текст
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       POSTCARD PNG PREVIEW MODAL (#postcardModal)
+       ========================================================================= -->
+  <div id="postcardModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span class="modal-pill">🖼️ Открытка укиё-э</span>
+        <button id="closePostcardModal" type="button" class="modal-close">✕</button>
+      </div>
+      <div class="postcard-preview-wrap">
+        <img id="postcardPreviewImg" src="" alt="Открытка Путь к Фудзияме" />
+      </div>
+      <div class="postcard-hint">
+        Нажмите «Скачать PNG» или зажмите картинку, чтобы сохранить в галерею
+      </div>
+      <div class="modal-stack-btns">
+        <button id="postcardDownloadBtn" type="button" class="btn-primary-gold">
+          💾 Скачать PNG
+        </button>
+        <button id="postcardShareBtn" type="button" class="btn-action-wide">
+          📤 Поделиться открыткой
+        </button>
+        <button id="postcardCloseBtn2" type="button" class="btn-action-wide">
+          Закрыть
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden Offscreen Canvas for 900x1200 Postcard -->
+  <canvas id="postcardCanvas" width="900" height="1200" class="hidden"></canvas>
+
+  <!-- Clean HTML5 Audio Element (WITHOUT crossOrigin) -->
+  <audio id="mainAudio" preload="none" playsinline></audio>
+
+  <!-- Toast Notification -->
+  <div id="toastBox"></div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      try {
+        /* =====================================================================
+           1. CONFIGURATION & CONSTANTS
+           ===================================================================== */
+        const STORAGE_KEYS = {
+          POOL: 'fuji_advent_pool_dec2026_final_v1',
+          PROGRESS: 'fuji_advent_progress_dec2026_final_v1',
+          HISTORY: 'fuji_advent_hist_dec2026_final_v1',
+          ADMIN: 'fuji_advent_admin_dec2026_final_v1'
+        };
+
+        const ARTISTS = [
+          'Три дня дождя',
+          'playingtheangel',
+          'МУККА',
+          'pyrokinesis',
+          'гнилаялирика',
+          'Pepel Nahudi',
+          'Нервы',
+          'тринадцать карат',
+          'aikko',
+          'Джизус'
+        ];
+
+        const JP_NUMERALS = [
+          '一', '二', '三', '四', '五', '六', '七', '八', '九', '十',
+          '十一', '十二', '十三', '十四', '十五', '十六', '十七', '十八', '十九', '二十',
+          '廿一', '廿二', '廿三', '廿四', '廿五', '廿六', '廿七', '廿八', '廿九', '三十', '卅一'
+        ];
+
+        const RARITIES = {
+          common: {
+            key: 'common', name: 'Обычная', kanji: '並', chance: 40, color: '#2dd4bf',
+            quotes: [
+              '«Тихий зимний вечер под снегопадом у подножия Фудзи.»',
+              '«Спокойный ритм для тёплой декабрьской дороги.»'
+            ]
+          },
+          rare: {
+            key: 'rare', name: 'Редкая', kanji: '希', chance: 28, color: '#38bdf8',
+            quotes: [
+              '«Хрустальный свет зимней луны отражается в озере.»',
+              '«Редкое созвучие, согревающее в холодный вечер.»'
+            ]
+          },
+          epic: {
+            key: 'epic', name: 'Эпическая', kanji: '紫', chance: 18, color: '#c084fc',
+            quotes: [
+              '«Сильный трек, который остаётся в памяти надолго.»',
+              '«Сумеречное сияние сакуры сквозь декабрьский снег.»'
+            ]
+          },
+          legendary: {
+            key: 'legendary', name: 'Легендарная', kanji: '伝', chance: 10, color: '#fbbf24',
+            quotes: [
+              '«Золотой лак маки-э: настоящий хит твоей коллекции.»',
+              '«Яркая вспышка фонарей на пути к воротам Тории.»'
+            ]
+          },
+          mythic: {
+            key: 'mythic', name: 'Мифическая', kanji: '神', chance: 4, color: '#fb7185',
+            quotes: [
+              '«Вершина Фудзиямы! Легендарная находка всего декабря.»',
+              '«Редчайший бриллиант, звучащий в сердце зимней ночи.»'
+            ]
+          }
+        };
+
+        /* =====================================================================
+           2. ASYNC NON-BLOCKING TELEGRAM SDK LOADER
+           ===================================================================== */
+        function initTelegramSafe() {
+          try {
+            const tg = window.Telegram && window.Telegram.WebApp;
+            if (tg) {
+              tg.ready();
+              tg.expand();
+              if (typeof tg.disableVerticalSwipes === 'function') {
+                tg.disableVerticalSwipes();
+              }
+            }
+          } catch (e) {}
+        }
+
+        function loadTelegramSdkAsync() {
+          if (window.Telegram && window.Telegram.WebApp) {
+            initTelegramSafe();
+            return;
+          }
+          try {
+            const s = document.createElement('script');
+            s.src = 'https://telegram.org/js/telegram-web-app.js';
+            s.async = true;
+            s.onload = initTelegramSafe;
+            document.head.appendChild(s);
+          } catch (e) {}
+        }
+
+        /* =====================================================================
+           3. SAFE STORAGE & HELPERS
+           ===================================================================== */
+        const memStorage = new Map();
+        const safeStorage = {
+          getItem(k) {
+            try { return window.localStorage.getItem(k); } catch (e) { return memStorage.get(k) || null; }
+          },
+          setItem(k, v) {
+            try { window.localStorage.setItem(k, v); } catch (e) { memStorage.set(k, String(v)); }
+          },
+          removeItem(k) {
+            try { window.localStorage.removeItem(k); } catch (e) { memStorage.delete(k); }
+          }
+        };
+
+        const state = {
+          trackPool: [],
+          openedDays: {},
+          openedHistory: [],
+          adminAll: false,
+          isLoading: false,
+          completedArtists: 0,
+          artistStatus: {},
+          currentTrack: null,
+          currentDay: null,
+          catalogPlayingId: null,
+          catalogArtistFilter: 'all'
+        };
+
+        ARTISTS.forEach(a => { state.artistStatus[a] = { status: 'wait', count: 0 }; });
+
+        function showErrorBanner(msg) {
+          const el = document.getElementById('globalErrorBanner');
+          if (el) {
+            el.textContent = 'Ошибка: ' + msg;
+            el.style.display = 'block';
+          }
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+          const el = document.getElementById('toastBox');
+          if (!el) return;
+          el.textContent = msg;
+          el.classList.add('show');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+        }
+
+        function triggerHaptic(type) {
+          try {
+            const hf = window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.HapticFeedback;
+            if (!hf) return;
+            if (type === 'success' || type === 'error' || type === 'warning') {
+              if (typeof hf.notificationOccurred === 'function') hf.notificationOccurred(type);
+            } else if (typeof hf.impactOccurred === 'function') {
+              hf.impactOccurred(type || 'light');
+            }
+          } catch (e) {}
+        }
+
+        function isRealTelegramWebApp() {
+          try {
+            const tg = window.Telegram && window.Telegram.WebApp;
+            return Boolean(tg && tg.initData && String(tg.initData).length > 0);
+          } catch (e) {
+            return false;
+          }
+        }
+
+        function getYandexMusicUrl(artist, title) {
+          return `https://music.yandex.ru/search?text=${encodeURIComponent(`${artist} ${title}`)}`;
+        }
+
+        function openExternalYandexLink(e, url) {
+          triggerHaptic('light');
+          showToast('Открываем Яндекс Музыку…');
+          try {
+            const tg = window.Telegram && window.Telegram.WebApp;
+            if (isRealTelegramWebApp() && tg && typeof tg.openLink === 'function') {
+              if (e) e.preventDefault();
+              tg.openLink(url);
+            }
+          } catch (err) {}
+        }
+
+        function escapeHTML(str) {
+          return String(str || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+        }
+
+        function sleep(ms) {
+          return new Promise(r => setTimeout(r, ms));
+        }
+
+        function normalizeText(s) {
+          return String(s || '')
+            .toLowerCase()
+            .replace(/ё/g, 'е')
+            .replace(/[^a-zа-я0-9\s]/gi, ' ')
+            .replace(/\s+/g, ' ')
+            .trim();
+        }
+
+        function normalizeDedupTitle(s) {
+          return normalizeText(
+            String(s || '').replace(/\s*[\(\[](?:feat|ft|prod|при уч|remaster|single|explicit)[^\)\]]*[\)\]]/gi, '')
+          );
+        }
+
+        function hasValidMedia(track) {
+          if (!track) return false;
+          const p = String(track.previewUrl || '').trim();
+          const a = String(track.artworkUrl || '').trim();
+          return /^https?:\/\//i.test(p) && /^https?:\/\//i.test(a);
+        }
+
+        /* =====================================================================
+           4. STRICT ANTI-HOMONYM & STUDIO HIT FILTERS
+           ===================================================================== */
+        function artistMatchesStrict(canonicalArtist, rawArtistName) {
+          const raw = String(rawArtistName || '').trim();
+          const rawLower = raw.toLowerCase();
+          const norm = normalizeText(raw);
+          const normNoSpace = norm.replace(/\s+/g, '');
+
+          if (canonicalArtist === 'playingtheangel') {
+            if (/\bplaying\s+the\s+angel\b/i.test(rawLower)) return false;
+            return normNoSpace.includes('playingtheangel');
+          }
+
+          if (canonicalArtist === 'гнилаялирика') {
+            return normNoSpace.includes('гнилаялирика');
+          }
+
+          if (canonicalArtist === 'aikko') {
+            return /(?:^|[^a-z])aikko(?:$|[^a-z])/i.test(rawLower);
+          }
+
+          if (canonicalArtist === 'Джизус') {
+            return norm.includes('джизус');
+          }
+
+          if (canonicalArtist === 'МУККА') {
+            return /(?:^|\s)мукка(?:\s|$)/i.test(norm) || normNoSpace === 'мукка';
+          }
+
+          if (canonicalArtist === 'Нервы') {
+            return /(?:^|\s)нервы(?:\s|$)/i.test(norm);
+          }
+
+          const targetNorm = normalizeText(canonicalArtist);
+          return norm.includes(targetNorm);
+        }
+
+        function isCleanStudioTitle(trackName, collectionName) {
+          const combined = (String(trackName || '') + ' ' + String(collectionName || '')).toLowerCase();
+          // Allow official acoustic/live album tracks; filter out junk/non-studio edits
+          const banned = /\b(karaoke|караоке|cover|кавер|remix|ремикс|slowed|reverb|sped up|nightcore|instrumental|инструментал|minus|минус|8d|ringtone|рингтон|skit|скит|intro|интро|outro|аутро|interlude|интерлюдия|demo|демо|tribute|трибьют)\b/i;
+          return !banned.test(combined);
+        }
+
+        /* =====================================================================
+           5. ITUNES SEARCH API (CORS FETCH + 4s JSONP FALLBACK, STRICT MEDIA)
+           ===================================================================== */
+        function fetchJsonp(url, timeoutMs) {
+          return new Promise((resolve, reject) => {
+            const cbName = '__fuji_cb_' + Date.now() + '_' + Math.floor(Math.random() * 100000);
+            const script = document.createElement('script');
+            let done = false;
+
+            const cleanup = () => {
+              if (script.parentNode) script.parentNode.removeChild(script);
+              try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+            };
+
+            const timer = setTimeout(() => {
+              if (done) return;
+              done = true;
+              cleanup();
+              reject(new Error('JSONP timeout'));
+            }, timeoutMs || 4000);
+
+            window[cbName] = function (data) {
+              if (done) return;
+              done = true;
+              clearTimeout(timer);
+              cleanup();
+              resolve(data);
+            };
+
+            script.onerror = function () {
+              if (done) return;
+              done = true;
+              clearTimeout(timer);
+              cleanup();
+              reject(new Error('JSONP error'));
+            };
+
+            script.src = url + (url.includes('?') ? '&' : '?') + 'callback=' + cbName;
+            document.head.appendChild(script);
+          });
+        }
+
+        function parseItunesResults(results) {
+          if (!Array.isArray(results)) return [];
+          return results
+            .filter(item => {
+              if (!item || !item.trackName) return false;
+              const prev = String(item.previewUrl || '').trim();
+              const art = String(item.artworkUrl100 || item.artworkUrl60 || '').trim();
+              return /^https?:\/\//i.test(prev) && /^https?:\/\//i.test(art);
+            })
+            .map(item => {
+              const artOrig = String(item.artworkUrl100 || item.artworkUrl60 || '').trim();
+              return {
+                artistName: item.artistName || '',
+                trackName: item.trackName || '',
+                collectionName: item.collectionName || '',
+                previewUrl: String(item.previewUrl).trim(),
+                artworkUrl: artOrig.replace(/(?:100x100|60x60)bb(\.[a-z]+)$/i, '400x400bb$1'),
+                artworkFallbackUrl: artOrig
+              };
+            });
+        }
+
+        async function queryItunes(term, country) {
+          const url = `https://itunes.apple.com/search?term=${encodeURIComponent(term)}&media=music&entity=song&country=${country}&limit=200`;
+          try {
+            const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+            const timer = ctrl ? setTimeout(() => ctrl.abort(), 4000) : null;
+            const resp = await fetch(url, {
+              method: 'GET',
+              mode: 'cors',
+              cache: 'no-store',
+              signal: ctrl ? ctrl.signal : undefined
+            });
+            if (timer) clearTimeout(timer);
+            if (resp.ok) {
+              const data = await resp.json();
+              return parseItunesResults(data && data.results);
+            }
+          } catch (e) {}
+
+          try {
+            const jsonpData = await fetchJsonp(url, 4000);
+            return parseItunesResults(jsonpData && jsonpData.results);
+          } catch (e) {
+            return [];
+          }
+        }
+
+        function mergeArtistItems(canonicalArtist, items) {
+          const dedupSet = new Set(
+            state.trackPool.map(t => normalizeText(t.artist) + '::' + normalizeDedupTitle(t.title))
+          );
+          let count = state.trackPool.filter(t => t.artist === canonicalArtist).length;
+
+          for (const item of items) {
+            if (count >= 40) break;
+            if (!hasValidMedia(item)) continue;
+            if (!artistMatchesStrict(canonicalArtist, item.artistName)) continue;
+            if (!isCleanStudioTitle(item.trackName, item.collectionName)) continue;
+
+            const cleanTitle = item.trackName
+              .replace(/\s*[\(\[](?:feat|ft|prod|при уч)\.?\s+[^\)\]]+[\)\]]/gi, '')
+              .trim();
+            const key = normalizeText(canonicalArtist) + '::' + normalizeDedupTitle(cleanTitle);
+            if (dedupSet.has(key)) continue;
+
+            const rank = count;
+            const rarity = rank === 0 ? 'mythic'
+              : rank <= 2 ? 'legendary'
+              : rank <= 9 ? 'epic'
+              : rank <= 20 ? 'rare' : 'common';
+
+            state.trackPool.push({
+              id: `tr_${normalizeText(canonicalArtist).replace(/\s+/g, '').slice(0, 6)}_${rank}_${Math.floor(Math.random() * 100000)}`,
+              artist: canonicalArtist,
+              title: cleanTitle,
+              album: item.collectionName || '',
+              rarity,
+              previewUrl: item.previewUrl,
+              artworkUrl: item.artworkUrl,
+              artworkFallbackUrl: item.artworkFallbackUrl
+            });
+
+            dedupSet.add(key);
+            count++;
+          }
+          return count;
+        }
+
+        /* =====================================================================
+           6. STATE PERSISTENCE
+           ===================================================================== */
+        function saveAllState() {
+          try {
+            safeStorage.setItem(STORAGE_KEYS.POOL, JSON.stringify(state.trackPool));
+            safeStorage.setItem(STORAGE_KEYS.PROGRESS, JSON.stringify(state.openedDays));
+            safeStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(state.openedHistory));
+            safeStorage.setItem(STORAGE_KEYS.ADMIN, state.adminAll ? '1' : '0');
+          } catch (e) {}
+        }
+
+        function loadSavedState() {
+          try {
+            state.adminAll = safeStorage.getItem(STORAGE_KEYS.ADMIN) === '1';
+
+            const rawPool = safeStorage.getItem(STORAGE_KEYS.POOL);
+            if (rawPool) {
+              const parsed = JSON.parse(rawPool);
+              if (Array.isArray(parsed)) {
+                state.trackPool = parsed.filter(hasValidMedia);
+              }
+            }
+
+            const rawOpened = safeStorage.getItem(STORAGE_KEYS.PROGRESS);
+            if (rawOpened) {
+              const parsedOpened = JSON.parse(rawOpened) || {};
+              state.openedDays = {};
+              Object.keys(parsedOpened).forEach(k => {
+                if (hasValidMedia(parsedOpened[k])) state.openedDays[k] = parsedOpened[k];
+              });
+            }
+
+            const rawHist = safeStorage.getItem(STORAGE_KEYS.HISTORY);
+            if (rawHist) {
+              state.openedHistory = JSON.parse(rawHist) || [];
+            }
+          } catch (e) {
+            state.trackPool = [];
+            state.openedDays = {};
+            state.openedHistory = [];
+          }
+        }
+
+        /* =====================================================================
+           7. PRE-ENTRY LOADING UI & SEQUENTIAL ORCHESTRATOR
+           ===================================================================== */
+        function renderPreEntryUI(customStatus) {
+          const total = ARTISTS.length;
+          const pct = Math.min(100, Math.round((state.completedArtists / total) * 100));
+          const validCount = state.trackPool.length;
+
+          const statusEl = document.getElementById('preStatusText');
+          const pctEl = document.getElementById('prePercent');
+          const fillEl = document.getElementById('preProgressFill');
+          const totalEl = document.getElementById('preTotalCount');
+          const gridEl = document.getElementById('preArtistsGrid');
+          const enterBtn = document.getElementById('enterCalendarBtn');
+          const refreshBtn = document.getElementById('refreshPoolBtn');
+          const errBox = document.getElementById('preErrorBox');
+
+          if (pctEl) pctEl.textContent = pct + '%';
+          if (fillEl) fillEl.style.width = pct + '%';
+          if (totalEl) totalEl.textContent = `Загружено: ${validCount} треков (обложка + аудио)`;
+
+          if (statusEl) {
+            if (customStatus) {
+              statusEl.textContent = customStatus;
+            } else if (state.isLoading) {
+              statusEl.textContent = `Загрузка треков с обложкой и аудио (${state.completedArtists} / ${total})...`;
+            } else if (validCount > 0) {
+              statusEl.textContent = 'Все треки проверены и готовы!';
+            } else {
+              statusEl.textContent = 'Треки с обложкой и аудио не найдены';
+            }
+          }
+
+          if (gridEl) {
+            gridEl.innerHTML = ARTISTS.map(a => {
+              const st = state.artistStatus[a] || { status: 'wait', count: 0 };
+              let badge = '⏳';
+              let bCls = 'loading';
+              let cCls = '';
+              if (st.status === 'done') {
+                badge = '✓ ' + st.count;
+                bCls = 'ok';
+                cCls = 'done';
+              } else if (st.status === 'fail') {
+                badge = '✕ 0';
+                bCls = 'err';
+                cCls = 'fail';
+              }
+              return `<div class="artist-chip ${cCls}"><span class="artist-chip-name">${escapeHTML(a)}</span><span class="artist-chip-badge ${bCls}">${badge}</span></div>`;
+            }).join('');
+          }
+
+          if (enterBtn) {
+            const ready = !state.isLoading && validCount > 0;
+            enterBtn.disabled = !ready;
+            enterBtn.textContent = ready
+              ? 'Войти в календарь ⛩️'
+              : (state.isLoading ? 'Ожидание загрузки всех треков...' : 'Треки не загружены');
+          }
+
+          if (refreshBtn) {
+            refreshBtn.classList.toggle('hidden', state.isLoading || validCount === 0);
+          }
+
+          if (errBox) {
+            errBox.classList.toggle('hidden', state.isLoading || validCount > 0);
+          }
+        }
+
+        async function runPoolDownload(forceReload) {
+          if (state.isLoading) return;
+          if (forceReload) state.trackPool = [];
+
+          state.isLoading = true;
+          state.completedArtists = 0;
+          ARTISTS.forEach(a => {
+            const c = state.trackPool.filter(t => t.artist === a).length;
+            state.artistStatus[a] = { status: (!forceReload && c > 0) ? 'done' : 'wait', count: c };
+          });
+
+          renderPreEntryUI();
+
+          for (let i = 0; i < ARTISTS.length; i++) {
+            const artist = ARTISTS[i];
+            let count = state.trackPool.filter(t => t.artist === artist).length;
+
+            if (!forceReload && count >= 25) {
+              state.artistStatus[artist] = { status: 'done', count };
+              state.completedArtists = i + 1;
+              renderPreEntryUI();
+              continue;
+            }
+
+            state.artistStatus[artist] = { status: 'wait', count };
+            renderPreEntryUI(`Загрузка: ${artist} (${i + 1} / ${ARTISTS.length})...`);
+
+            // Query both spellings for гнилаялирика so all releases merge under one word
+            const searchTerms = artist === 'гнилаялирика' ? ['гнилаялирика', 'гнилая лирика'] : [artist];
+            const stores = ['RU', 'KZ', 'US'];
+
+            outer:
+            for (let tIdx = 0; tIdx < searchTerms.length; tIdx++) {
+              for (let s = 0; s < stores.length; s++) {
+                const items = await queryItunes(searchTerms[tIdx], stores[s]);
+                if (items.length > 0) {
+                  count = mergeArtistItems(artist, items);
+                }
+                if (count >= 30) break outer;
+                await sleep(260);
+              }
+            }
+
+            state.artistStatus[artist] = { status: count > 0 ? 'done' : 'fail', count };
+            state.completedArtists = i + 1;
+            saveAllState();
+            renderPreEntryUI();
+
+            if (i < ARTISTS.length - 1) await sleep(260);
+          }
+
+          state.isLoading = false;
+          saveAllState();
+          renderPreEntryUI();
+          renderCalendarGrid();
+        }
+
+        /* =====================================================================
+           8. DECEMBER DATE LOCK & LIVE COUNTDOWN
+           ===================================================================== */
+        function getMaxUnlockedDay() {
+          if (state.adminAll) return 31;
+          const now = new Date();
+          if (now.getMonth() === 11) {
+            return Math.min(31, Math.max(1, now.getDate()));
+          }
+          return 1;
+        }
+
+        function updateCountdown() {
+          const el = document.getElementById('countdownBar');
+          if (!el) return;
+
+          if (state.adminAll) {
+            el.textContent = '✨ Открыты все 31 день календаря';
+            return;
+          }
+
+          const maxDay = getMaxUnlockedDay();
+          if (maxDay >= 31) {
+            el.textContent = '🎉 Все 31 день декабря открыты! С Новым годом!';
+            return;
+          }
+
+          const now = new Date();
+          const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0);
+          const diff = Math.max(0, tomorrow.getTime() - now.getTime());
+          const hh = String(Math.floor(diff / 3600000)).padStart(2, '0');
+          const mm = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+          const ss = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+          el.textContent = `⏳ День ${maxDay + 1} откроется через ${hh}:${mm}:${ss}`;
+        }
+
+        /* =====================================================================
+           9. EQUAL 10% ARTIST + WEIGHTED RARITY DRAW (ANTI-REPEAT)
+           ===================================================================== */
+        function pickTrackForDay(excludeIds) {
+          const pool = state.trackPool.filter(hasValidMedia);
+          if (!pool.length) return null;
+
+          const usedIds = new Set(Object.values(state.openedDays).map(t => t.id));
+          if (excludeIds) excludeIds.forEach(id => usedIds.add(id));
+
+          let candidates = pool.filter(t => !usedIds.has(t.id));
+          if (!candidates.length) candidates = pool.slice();
+
+          const byArtist = new Map();
+          candidates.forEach(t => {
+            if (!byArtist.has(t.artist)) byArtist.set(t.artist, []);
+            byArtist.get(t.artist).push(t);
+          });
+
+          let artistKeys = Array.from(byArtist.keys());
+          if (artistKeys.length > 1 && state.openedHistory.length >= 1) {
+            const lastDay = state.openedHistory[state.openedHistory.length - 1];
+            const lastTrack = state.openedDays[lastDay];
+            if (lastTrack) {
+              const filtered = artistKeys.filter(a => a !== lastTrack.artist);
+              if (filtered.length) artistKeys = filtered;
+            }
+          }
+
+          const chosenArtist = artistKeys[Math.floor(Math.random() * artistKeys.length)];
+          const artistBucket = byArtist.get(chosenArtist) || candidates;
+
+          const byRarity = {};
+          artistBucket.forEach(t => {
+            const rk = RARITIES[t.rarity] ? t.rarity : 'common';
+            if (!byRarity[rk]) byRarity[rk] = [];
+            byRarity[rk].push(t);
+          });
+
+          const availRarities = Object.keys(byRarity);
+          let totalWeight = 0;
+          availRarities.forEach(rk => { totalWeight += RARITIES[rk].chance; });
+
+          let roll = Math.random() * totalWeight;
+          let chosenRarity = availRarities[0];
+          for (const rk of availRarities) {
+            if (roll < RARITIES[rk].chance) {
+              chosenRarity = rk;
+              break;
+            }
+            roll -= RARITIES[rk].chance;
+          }
+
+          const finalBucket = byRarity[chosenRarity];
+          return finalBucket[Math.floor(Math.random() * finalBucket.length)];
+        }
+
+        /* =====================================================================
+           10. RENDER 31 WOODEN EMA PLAQUES GRID
+           ===================================================================== */
+        function renderCalendarGrid() {
+          const grid = document.getElementById('emaGrid');
+          const countEl = document.getElementById('openedCount');
+          if (!grid) return;
+
+          const openedCount = Object.keys(state.openedDays).length;
+          if (countEl) countEl.textContent = String(openedCount);
+
+          const maxDay = getMaxUnlockedDay();
+          let html = '';
+
+          for (let day = 1; day <= 31; day++) {
+            const track = state.openedDays[String(day)];
+            const isDay31 = day === 31 ? ' day-31' : '';
+
+            if (track) {
+              const r = RARITIES[track.rarity] || RARITIES.common;
+              html += `
+                <button type="button" class="ema-plaque opened rarity-${r.key}${isDay31}" data-day="${day}">
+                  <img class="ema-cover-img" src="${escapeHTML(track.artworkUrl)}" alt="" loading="lazy" decoding="async"
+                       onerror="if(this.dataset.fb){this.src=this.dataset.fb;this.dataset.fb='';}"
+                       data-fb="${escapeHTML(track.artworkFallbackUrl || '')}" />
+                  <div class="ema-cover-overlay">
+                    <div class="ema-opened-top">
+                      <span class="ema-opened-day">${day}</span>
+                      <span class="ema-opened-kanji" style="color:${r.color};">${r.kanji}</span>
+                    </div>
+                    <div class="ema-opened-title">${escapeHTML(track.title)}</div>
+                  </div>
+                </button>
+              `;
+            } else {
+              const locked = day > maxDay;
+              const cls = locked ? 'locked' : 'available';
+              html += `
+                <button type="button" class="ema-plaque ${cls}${isDay31}" data-day="${day}">
+                  <span class="ema-day-num">${day}</span>
+                  <span class="ema-jp-num">${JP_NUMERALS[day - 1]}</span>
+                  ${locked ? '<span class="ema-lock-badge">🔒</span>' : ''}
+                </button>
+              `;
+            }
+          }
+
+          grid.innerHTML = html;
+        }
+
+        /* =====================================================================
+           11. MODAL OPEN/CLOSE HELPERS (AUTO-PAUSE FX CANVAS WHEN MODAL OPEN)
+           ===================================================================== */
+        function hasOpenModal() {
+          return Boolean(document.querySelector('.modal-backdrop:not(.hidden)'));
+        }
+
+        function openModalById(id) {
+          const modal = document.getElementById(id);
+          if (!modal) return;
+          modal.classList.remove('hidden');
+          const card = modal.querySelector('.modal-card');
+          if (card) card.scrollTop = 0;
+          syncFxAnimationState();
+        }
+
+        function closeModalById(id) {
+          const modal = document.getElementById(id);
+          if (!modal) return;
+          if (id === 'trackModal' || id === 'catalogModal') {
+            stopAudio();
+          }
+          modal.classList.add('hidden');
+          syncFxAnimationState();
+        }
+
+        /* =====================================================================
+           12. CLEAN HTML5 AUDIO PLAYER & TRACK MODAL
+           ===================================================================== */
+        const audioEl = document.getElementById('mainAudio');
+        audioEl.volume = 0.85;
+
+        function formatSec(sec) {
+          const s = Math.max(0, Math.floor(sec || 0));
+          const m = Math.floor(s / 60);
+          const rem = s % 60;
+          return `${m}:${String(rem).padStart(2, '0')}`;
+        }
+
+        function stopAudio() {
+          try {
+            audioEl.pause();
+            audioEl.currentTime = 0;
+          } catch (e) {}
+          const playBtn = document.getElementById('tmPlayBtn');
+          if (playBtn) playBtn.textContent = '▶';
+          state.catalogPlayingId = null;
+        }
+
+        function playTrackPreviewSync(track) {
+          if (!track || !track.previewUrl) return;
+          try {
+            audioEl.pause();
+            if (audioEl.src !== track.previewUrl) {
+              audioEl.src = track.previewUrl;
+            }
+            audioEl.currentTime = 0;
+            const p = audioEl.play();
+            if (p && typeof p.catch === 'function') {
+              p.catch(() => {
+                const playBtn = document.getElementById('tmPlayBtn');
+                if (playBtn) playBtn.textContent = '▶';
+              });
+            }
+          } catch (e) {}
+        }
+
+        audioEl.addEventListener('play', () => {
+          const playBtn = document.getElementById('tmPlayBtn');
+          if (playBtn) playBtn.textContent = '⏸';
+        });
+
+        audioEl.addEventListener('pause', () => {
+          const playBtn = document.getElementById('tmPlayBtn');
+          if (playBtn) playBtn.textContent = '▶';
+        });
+
+        audioEl.addEventListener('ended', () => {
+          const playBtn = document.getElementById('tmPlayBtn');
+          if (playBtn) playBtn.textContent = '▶';
+          const seek = document.getElementById('tmSeekBar');
+          if (seek) seek.value = '0';
+          state.catalogPlayingId = null;
+          if (!document.getElementById('catalogModal').classList.contains('hidden')) {
+            renderCatalog();
+          }
+        });
+
+        audioEl.addEventListener('timeupdate', () => {
+          const dur = audioEl.duration || 30;
+          const cur = audioEl.currentTime || 0;
+          const curEl = document.getElementById('tmCurTime');
+          const durEl = document.getElementById('tmDurTime');
+          const seek = document.getElementById('tmSeekBar');
+          if (curEl) curEl.textContent = formatSec(cur);
+          if (durEl) durEl.textContent = formatSec(dur);
+          if (seek && dur > 0) seek.value = String(Math.round((cur / dur) * 100));
+        });
+
+        function openTrackModal(day, track) {
+          state.currentDay = day;
+          state.currentTrack = track;
+          const r = RARITIES[track.rarity] || RARITIES.common;
+
+          document.getElementById('tmDayBadge').textContent = `${day} Декабря`;
+          const rb = document.getElementById('tmRarityBadge');
+          rb.textContent = `${r.kanji} ${r.name}`;
+          rb.style.borderColor = r.color;
+          rb.style.color = r.color;
+
+          const wrap = document.getElementById('tmCoverWrap');
+          wrap.style.borderColor = r.color;
+          wrap.style.boxShadow = `0 0 24px ${r.color}55`;
+
+          const img = document.getElementById('tmCoverImg');
+          img.onerror = function () {
+            if (track.artworkFallbackUrl && img.src !== track.artworkFallbackUrl) {
+              img.src = track.artworkFallbackUrl;
+            }
+          };
+          img.src = track.artworkUrl;
+
+          document.getElementById('tmTitle').textContent = track.title;
+          document.getElementById('tmArtist').textContent = track.artist;
+
+          const quoteIdx = (day + track.title.length) % r.quotes.length;
+          document.getElementById('tmQuote').textContent = r.quotes[quoteIdx];
+          document.getElementById('tmChance').textContent = `Шанс редкости: ${r.chance}%`;
+
+          const ymUrl = getYandexMusicUrl(track.artist, track.title);
+          document.getElementById('ymLinkBtn').href = ymUrl;
+          document.getElementById('tmYandexSub').textContent = `${track.artist} — ${track.title}`;
+
+          document.getElementById('tmCurTime').textContent = '0:00';
+          document.getElementById('tmDurTime').textContent = '0:30';
+          document.getElementById('tmSeekBar').value = '0';
+
+          openModalById('trackModal');
+          playTrackPreviewSync(track);
+        }
+
+        /* =====================================================================
+           13. COPY, TELEGRAM SHARE & 900x1200 UKIYO-E PNG POSTCARD
+           ===================================================================== */
+        let currentSharePayload = { title: 'Путь к Фудзияме', text: '', url: 'https://t.me' };
+        let currentPostcardDataUrl = '';
+        let currentPostcardDay = 1;
+        let currentPostcardTrack = null;
+
+        function openCopyFallbackModal(text) {
+          const ta = document.getElementById('copyFallbackTextarea');
+          if (!ta) return;
+          ta.value = text;
+          openModalById('copyFallbackModal');
+          setTimeout(() => {
+            try {
+              ta.focus();
+              ta.select();
+              ta.setSelectionRange(0, 99999);
+            } catch (e) {}
+          }, 60);
+        }
+
+        async function copyTextReliable(text) {
+          try {
+            if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+              await navigator.clipboard.writeText(text);
+              return true;
+            }
+          } catch (e) {}
+
+          try {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.top = '0';
+            ta.style.left = '-9999px';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.focus();
+            ta.select();
+            ta.setSelectionRange(0, 99999);
+            const ok = document.execCommand('copy');
+            document.body.removeChild(ta);
+            if (ok) return true;
+          } catch (e) {}
+
+          openCopyFallbackModal(text);
+          return false;
+        }
+
+        function buildTrackShareText(day, track) {
+          const r = RARITIES[track.rarity] || RARITIES.common;
+          const ymUrl = getYandexMusicUrl(track.artist, track.title);
+          return `🎵 ${track.artist} — ${track.title}\n✨ Редкость: ${r.name} (${r.kanji})\n📅 ${day} Декабря • Путь к Фудзияме\n🎧 Яндекс Музыка: ${ymUrl}`;
+        }
+
+        function buildSummaryShareText() {
+          const openedArr = Object.values(state.openedDays);
+          const rCounts = { mythic: 0, legendary: 0, epic: 0, rare: 0, common: 0 };
+          const aCounts = {};
+          ARTISTS.forEach(a => { aCounts[a] = 0; });
+
+          openedArr.forEach(t => {
+            if (rCounts[t.rarity] !== undefined) rCounts[t.rarity]++;
+            if (aCounts[t.artist] !== undefined) aCounts[t.artist]++;
+          });
+
+          const lines = [
+            `🏮 Мой путь к Фудзияме: ${openedArr.length}/31`,
+            '',
+            '✨ Редкости:',
+            `神 Мифическая: ${rCounts.mythic}`,
+            `伝 Легендарная: ${rCounts.legendary}`,
+            `紫 Эпическая: ${rCounts.epic}`,
+            `希 Редкая: ${rCounts.rare}`,
+            `並 Обычная: ${rCounts.common}`
+          ];
+
+          const droppedArtists = ARTISTS.filter(a => aCounts[a] > 0);
+          if (droppedArtists.length > 0) {
+            lines.push('', '🎵 Выпавшие артисты:');
+            droppedArtists.forEach(a => lines.push(`• ${a}: ${aCounts[a]}`));
+          }
+
+          return lines.join('\n');
+        }
+
+        function shareViaTelegramOrModal(title, shareText, shareUrl) {
+          triggerHaptic('light');
+          const safeUrl = shareUrl || 'https://t.me';
+          const tgShareHref = `https://t.me/share/url?url=${encodeURIComponent(safeUrl)}&text=${encodeURIComponent(shareText)}`;
+
+          try {
+            const tg = window.Telegram && window.Telegram.WebApp;
+            if (isRealTelegramWebApp() && tg && typeof tg.openTelegramLink === 'function') {
+              tg.openTelegramLink(tgShareHref);
+              return;
+            }
+          } catch (e) {}
+
+          currentSharePayload = { title: title || 'Путь к Фудзияме', text: shareText, url: safeUrl };
+          document.getElementById('sharePreviewText').textContent = shareText;
+          document.getElementById('shareTgDirectLink').href = tgShareHref;
+          openModalById('shareModal');
+        }
+
+        function loadCorsImage(url) {
+          return new Promise(resolve => {
+            const img = new Image();
+            img.crossOrigin = 'anonymous';
+            const timer = setTimeout(() => resolve(null), 2400);
+            img.onload = () => { clearTimeout(timer); resolve(img); };
+            img.onerror = () => { clearTimeout(timer); resolve(null); };
+            img.src = url;
+          });
+        }
+
+        function drawRoundedRectPath(ctx, x, y, w, h, r) {
+          ctx.beginPath();
+          ctx.moveTo(x + r, y);
+          ctx.lineTo(x + w - r, y);
+          ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+          ctx.lineTo(x + w, y + h - r);
+          ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+          ctx.lineTo(x + r, y + h);
+          ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+          ctx.lineTo(x, y + r);
+          ctx.quadraticCurveTo(x, y, x + r, y);
+          ctx.closePath();
+        }
+
+        function wrapCanvasLines(ctx, text, maxWidth, maxLines) {
+          const words = String(text || '').split(/\s+/);
+          const lines = [];
+          let current = '';
+          for (const word of words) {
+            const test = current ? current + ' ' + word : word;
+            if (ctx.measureText(test).width <= maxWidth) {
+              current = test;
+            } else {
+              if (current) lines.push(current);
+              current = word;
+              if (lines.length >= maxLines - 1) break;
+            }
+          }
+          if (current && lines.length < maxLines) lines.push(current);
+          return lines;
+        }
+
+        async function generatePngCard(day, track) {
+          triggerHaptic('light');
+          showToast('Рисуем открытку укиё-э…');
+
+          const canvas = document.getElementById('postcardCanvas');
+          canvas.width = 900;
+          canvas.height = 1200;
+          const ctx = canvas.getContext('2d');
+          const r = RARITIES[track.rarity] || RARITIES.common;
+
+          // Sky
+          const sky = ctx.createLinearGradient(0, 0, 0, 1200);
+          sky.addColorStop(0, '#090e24');
+          sky.addColorStop(0.45, '#24163b');
+          sky.addColorStop(0.75, '#3b1b36');
+          sky.addColorStop(1, '#080c1c');
+          ctx.fillStyle = sky;
+          ctx.fillRect(0, 0, 900, 1200);
+
+          // Crimson Moon
+          const moonGlow = ctx.createRadialGradient(450, 290, 20, 450, 290, 230);
+          moonGlow.addColorStop(0, 'rgba(251, 113, 133, 0.85)');
+          moonGlow.addColorStop(0.45, 'rgba(225, 29, 72, 0.35)');
+          moonGlow.addColorStop(1, 'rgba(225, 29, 72, 0)');
+          ctx.fillStyle = moonGlow;
+          ctx.beginPath();
+          ctx.arc(450, 290, 230, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#e11d48';
+          ctx.beginPath();
+          ctx.arc(450, 290, 96, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Mt. Fuji Silhouette & Snow Cap
+          ctx.fillStyle = '#141e42';
+          ctx.beginPath();
+          ctx.moveTo(40, 880);
+          ctx.lineTo(370, 480);
+          ctx.quadraticCurveTo(450, 445, 530, 480);
+          ctx.lineTo(860, 880);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.fillStyle = 'rgba(248, 250, 252, 0.88)';
+          ctx.beginPath();
+          ctx.moveTo(370, 480);
+          ctx.quadraticCurveTo(450, 445, 530, 480);
+          ctx.lineTo(590, 560);
+          ctx.lineTo(525, 535);
+          ctx.lineTo(485, 568);
+          ctx.lineTo(450, 535);
+          ctx.lineTo(410, 568);
+          ctx.lineTo(370, 538);
+          ctx.lineTo(310, 560);
+          ctx.closePath();
+          ctx.fill();
+
+          // Red Torii Gate
+          ctx.fillStyle = 'rgba(190, 18, 60, 0.72)';
+          ctx.fillRect(320, 730, 260, 18);
+          ctx.fillRect(345, 765, 210, 12);
+          ctx.fillRect(372, 738, 18, 130);
+          ctx.fillRect(510, 738, 18, 130);
+
+          // Snow & Gold Sparks
+          for (let i = 0; i < 60; i++) {
+            const sx = (i * 137 + day * 53) % 840 + 30;
+            const sy = (i * 97 + day * 29) % 1120 + 40;
+            const sr = (i % 3) + 1.4;
+            ctx.fillStyle = i % 3 === 0 ? 'rgba(251, 191, 36, 0.72)' : 'rgba(254, 243, 199, 0.48)';
+            ctx.beginPath();
+            ctx.arc(sx, sy, sr, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // Double Gold Maki-e & Rarity Frame
+          ctx.strokeStyle = '#fbbf24';
+          ctx.lineWidth = 6;
+          drawRoundedRectPath(ctx, 28, 28, 844, 1144, 34);
+          ctx.stroke();
+
+          ctx.strokeStyle = r.color;
+          ctx.lineWidth = 3;
+          drawRoundedRectPath(ctx, 44, 44, 812, 1112, 26);
+          ctx.stroke();
+
+          // Top Badges
+          ctx.textAlign = 'center';
+          ctx.fillStyle = 'rgba(10, 15, 31, 0.85)';
+          drawRoundedRectPath(ctx, 90, 82, 290, 58, 29);
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(251, 191, 36, 0.75)';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.fillStyle = '#fef3c7';
+          ctx.font = 'bold 26px Georgia, serif';
+          ctx.fillText(`${day} ДЕКАБРЯ`, 235, 120);
+
+          ctx.fillStyle = 'rgba(10, 15, 31, 0.85)';
+          drawRoundedRectPath(ctx, 420, 82, 390, 58, 29);
+          ctx.fill();
+          ctx.strokeStyle = r.color;
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+          ctx.fillStyle = r.color;
+          ctx.font = 'bold 25px sans-serif';
+          ctx.fillText(`${r.kanji} ${r.name.toUpperCase()}`, 615, 120);
+
+          // Cover Art or Stylized Vinyl + Hanko Fallback
+          const coverX = 240, coverY = 185, coverSize = 420;
+          const coverImg = await loadCorsImage(track.artworkUrl);
+
+          ctx.save();
+          drawRoundedRectPath(ctx, coverX, coverY, coverSize, coverSize, 32);
+          ctx.clip();
+          if (coverImg) {
+            ctx.drawImage(coverImg, coverX, coverY, coverSize, coverSize);
+          } else {
+            ctx.fillStyle = '#0d1326';
+            ctx.fillRect(coverX, coverY, coverSize, coverSize);
+            ctx.fillStyle = '#111827';
+            ctx.beginPath();
+            ctx.arc(450, coverY + 210, 175, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(251, 191, 36, 0.35)';
+            ctx.lineWidth = 2;
+            for (let gr = 85; gr <= 165; gr += 18) {
+              ctx.beginPath();
+              ctx.arc(450, coverY + 210, gr, 0, Math.PI * 2);
+              ctx.stroke();
+            }
+            ctx.fillStyle = '#be123c';
+            ctx.beginPath();
+            ctx.arc(450, coverY + 210, 66, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#fef3c7';
+            ctx.font = 'bold 74px Georgia, serif';
+            ctx.fillText(r.kanji, 450, coverY + 236);
+          }
+          ctx.restore();
+
+          ctx.strokeStyle = r.color;
+          ctx.lineWidth = 6;
+          drawRoundedRectPath(ctx, coverX, coverY, coverSize, coverSize, 32);
+          ctx.stroke();
+
+          // Title & Artist
+          ctx.fillStyle = '#fef3c7';
+          ctx.font = 'bold 46px Georgia, serif';
+          const titleLines = wrapCanvasLines(ctx, track.title, 760, 2);
+          let yPos = 685;
+          titleLines.forEach(line => {
+            ctx.fillText(line, 450, yPos);
+            yPos += 54;
+          });
+
+          ctx.fillStyle = '#fda4af';
+          ctx.font = 'bold 34px sans-serif';
+          ctx.fillText(track.artist, 450, yPos + 14);
+
+          // Quote Frame
+          const quoteIdx = (day + track.title.length) % r.quotes.length;
+          const quoteText = r.quotes[quoteIdx];
+          const qBoxY = yPos + 54;
+          ctx.fillStyle = 'rgba(7, 11, 23, 0.8)';
+          drawRoundedRectPath(ctx, 84, qBoxY, 732, 120, 22);
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(251, 191, 36, 0.42)';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          ctx.fillStyle = '#e2e8f0';
+          ctx.font = 'italic 24px Georgia, serif';
+          const qLines = wrapCanvasLines(ctx, quoteText, 670, 2);
+          let qy = qBoxY + (qLines.length === 1 ? 68 : 50);
+          qLines.forEach(ql => {
+            ctx.fillText(ql, 450, qy);
+            qy += 34;
+          });
+
+          // Hanko Seal & Footer
+          ctx.save();
+          ctx.translate(770, 1055);
+          ctx.rotate(-0.08);
+          ctx.fillStyle = '#be123c';
+          drawRoundedRectPath(ctx, -34, -44, 68, 88, 12);
+          ctx.fill();
+          ctx.strokeStyle = '#fda4af';
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+          ctx.fillStyle = '#fef3c7';
+          ctx.font = 'bold 30px Georgia, serif';
+          ctx.fillText('富', 0, -8);
+          ctx.fillText('士', 0, 28);
+          ctx.restore();
+
+          ctx.fillStyle = '#cbd5e1';
+          ctx.font = 'bold 24px sans-serif';
+          ctx.fillText('Путь к Фудзияме • Декабрь 2026', 450, 1110);
+
+          try {
+            currentPostcardDataUrl = canvas.toDataURL('image/png');
+            currentPostcardDay = day;
+            currentPostcardTrack = track;
+            document.getElementById('postcardPreviewImg').src = currentPostcardDataUrl;
+            openModalById('postcardModal');
+            triggerHaptic('success');
+          } catch (e) {
+            showToast('Не удалось сформировать открытку PNG');
+          }
+        }
+
+        /* =====================================================================
+           14. CATALOG (ARTIST CHIPS + SEARCH) & SUMMARY MODALS
+           ===================================================================== */
+        function renderCatalogChips() {
+          const bar = document.getElementById('catArtistChips');
+          if (!bar) return;
+          const items = ['all'].concat(ARTISTS);
+          bar.innerHTML = items.map(a => {
+            const label = a === 'all' ? 'Все 10' : a;
+            const active = state.catalogArtistFilter === a ? ' active' : '';
+            return `<button type="button" class="filter-chip${active}" data-artist="${escapeHTML(a)}">${escapeHTML(label)}</button>`;
+          }).join('');
+        }
+
+        function renderCatalog() {
+          const list = document.getElementById('catalogList');
+          const countEl = document.getElementById('catCount');
+          const q = normalizeText(document.getElementById('catSearch').value);
+          const artistF = state.catalogArtistFilter;
+
+          const filtered = state.trackPool.filter(t => {
+            if (artistF !== 'all' && t.artist !== artistF) return false;
+            if (q && !normalizeText(t.artist + ' ' + t.title).includes(q)) return false;
+            return true;
+          });
+
+          if (countEl) countEl.textContent = String(filtered.length);
+          if (!list) return;
+
+          if (!filtered.length) {
+            list.innerHTML = '<div style="text-align:center; padding:20px; color:#94a3b8; font-size:13px;">Ничего не найдено</div>';
+            return;
+          }
+
+          list.innerHTML = filtered.slice(0, 120).map(t => {
+            const r = RARITIES[t.rarity] || RARITIES.common;
+            const isPlaying = state.catalogPlayingId === t.id && !audioEl.paused;
+            const ymUrl = getYandexMusicUrl(t.artist, t.title);
+            return `
+              <div class="catalog-item">
+                <img class="catalog-thumb" src="${escapeHTML(t.artworkUrl)}" alt="" loading="lazy" decoding="async"
+                     onerror="if(this.dataset.fb){this.src=this.dataset.fb;this.dataset.fb='';}"
+                     data-fb="${escapeHTML(t.artworkFallbackUrl || '')}" />
+                <div class="catalog-info">
+                  <div class="catalog-title">${escapeHTML(t.title)}</div>
+                  <div class="catalog-sub">${escapeHTML(t.artist)} • <span style="color:${r.color};">${r.kanji} ${r.name}</span></div>
+                </div>
+                <a href="${escapeHTML(ymUrl)}" target="_blank" rel="noopener noreferrer" class="catalog-ym-btn" data-ym-url="${escapeHTML(ymUrl)}">ЯМ ↗</a>
+                <button type="button" class="catalog-play-btn" data-play-id="${escapeHTML(t.id)}">${isPlaying ? '⏸' : '▶'}</button>
+              </div>
+            `;
+          }).join('');
+        }
+
+        function renderSummary() {
+          const openedArr = Object.values(state.openedDays);
+          document.getElementById('sumOpened').textContent = String(openedArr.length);
+
+          const rCounts = { mythic: 0, legendary: 0, epic: 0, rare: 0, common: 0 };
+          const aCounts = {};
+          ARTISTS.forEach(a => { aCounts[a] = 0; });
+
+          openedArr.forEach(t => {
+            if (rCounts[t.rarity] !== undefined) rCounts[t.rarity]++;
+            if (aCounts[t.artist] !== undefined) aCounts[t.artist]++;
+          });
+
+          document.getElementById('sumRarityGrid').innerHTML = ['mythic', 'legendary', 'epic', 'rare', 'common'].map(rk => {
+            const r = RARITIES[rk];
+            return `<div class="stat-card"><span style="color:${r.color}; font-weight:700;">${r.kanji} ${r.name}</span><strong>${rCounts[rk]}</strong></div>`;
+          }).join('');
+
+          document.getElementById('sumArtistGrid').innerHTML = ARTISTS.map(a => {
+            return `<div class="stat-card"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHTML(a)}</span><strong>${aCounts[a]}</strong></div>`;
+          }).join('');
+        }
+
+        /* =====================================================================
+           15. REPLACEMENT CODES (USER + JSON/BASE64 + HIDDEN ADMIN CODES)
+           ===================================================================== */
+        function applyCellAssignment(day, artistQuery, titleQuery) {
+          if (day < 1 || day > 31) return false;
+          const qArt = normalizeText(artistQuery);
+          const qTit = normalizeText(titleQuery);
+          const found = state.trackPool.find(t =>
+            (!qArt || normalizeText(t.artist).includes(qArt)) &&
+            (!qTit || normalizeText(t.title).includes(qTit))
+          );
+          if (!found) return false;
+          state.openedDays[String(day)] = found;
+          return true;
+        }
+
+        function handleCodeSubmit() {
+          const input = document.getElementById('codeInput');
+          const fb = document.getElementById('codeFeedback');
+          const raw = String(input.value || '').trim();
+          const upper = raw.toUpperCase();
+
+          const showFb = (msg) => {
+            fb.textContent = msg;
+            fb.classList.remove('hidden');
+          };
+
+          if (!raw) {
+            showFb('Введите код замены.');
+            return;
+          }
+
+          // Hidden Admin Codes
+          if (upper === 'FUJI-ADMIN-ALL') {
+            state.adminAll = true;
+            saveAllState();
+            renderCalendarGrid();
+            updateCountdown();
+            triggerHaptic('success');
+            showFb('Режим доступа ко всем 31 дням активирован.');
+            return;
+          }
+
+          if (upper === 'FUJI-ADMIN-OFF') {
+            state.adminAll = false;
+            saveAllState();
+            renderCalendarGrid();
+            updateCountdown();
+            triggerHaptic('success');
+            showFb('Возвращён строгий режим по дням декабря.');
+            return;
+          }
+
+          if (upper === 'FUJI-ADMIN-RESET') {
+            state.openedDays = {};
+            state.openedHistory = [];
+            saveAllState();
+            renderCalendarGrid();
+            triggerHaptic('warning');
+            showFb('Прогресс сброшен до 0/31.');
+            return;
+          }
+
+          if (upper === 'FUJI-REFRESH') {
+            closeModalById('codeModal');
+            document.getElementById('calendarScreen').classList.add('hidden');
+            document.getElementById('preEntryMenu').classList.remove('hidden');
+            runPoolDownload(true);
+            return;
+          }
+
+          // REROLL:1,5,12
+          if (upper.startsWith('REROLL:')) {
+            const days = raw.slice(7).split(',').map(x => parseInt(x.trim(), 10)).filter(n => n >= 1 && n <= 31);
+            if (!days.length) { showFb('Неверный формат REROLL.'); return; }
+            days.forEach(d => {
+              const old = state.openedDays[String(d)];
+              const next = pickTrackForDay(old ? [old.id] : []);
+              if (next) state.openedDays[String(d)] = next;
+            });
+            saveAllState();
+            renderCalendarGrid();
+            triggerHaptic('success');
+            showFb(`Заменены ячейки: ${days.join(', ')}`);
+            return;
+          }
+
+          // JSON or Base64-JSON payload: {"cells":{"1":{"artist":"...","title":"..."}},"reroll":[2,3]}
+          let jsonObj = null;
+          if (raw.startsWith('{')) {
+            try { jsonObj = JSON.parse(raw); } catch (e) {}
+          } else if (/^[A-Za-z0-9+/=]{12,}$/.test(raw)) {
+            try {
+              const decoded = decodeURIComponent(escape(atob(raw)));
+              if (decoded.trim().startsWith('{')) jsonObj = JSON.parse(decoded);
+            } catch (e) {}
+          }
+
+          if (jsonObj && typeof jsonObj === 'object') {
+            let changed = 0;
+            if (Array.isArray(jsonObj.reroll)) {
+              jsonObj.reroll.forEach(d => {
+                const day = parseInt(d, 10);
+                if (day >= 1 && day <= 31) {
+                  const old = state.openedDays[String(day)];
+                  const next = pickTrackForDay(old ? [old.id] : []);
+                  if (next) { state.openedDays[String(day)] = next; changed++; }
+                }
+              });
+            }
+            if (jsonObj.cells && typeof jsonObj.cells === 'object') {
+              Object.keys(jsonObj.cells).forEach(k => {
+                const day = parseInt(k, 10);
+                const spec = jsonObj.cells[k];
+                if (spec && applyCellAssignment(day, spec.artist || '', spec.title || '')) {
+                  changed++;
+                }
+              });
+            }
+            if (changed > 0) {
+              saveAllState();
+              renderCalendarGrid();
+              triggerHaptic('success');
+              showFb(`Обновлено ячеек: ${changed}`);
+              return;
+            }
+          }
+
+          // Multi-entry format: "1:Артист - Трек; 5:Артист - Трек"
+          const entries = raw.split(';').map(s => s.trim()).filter(Boolean);
+          let applied = [];
+          for (const entry of entries) {
+            const m = entry.match(/^(\d{1,2})\s*:\s*(.+?)\s*[-—]\s*(.+)$/);
+            if (m) {
+              const day = parseInt(m[1], 10);
+              if (applyCellAssignment(day, m[2], m[3])) {
+                applied.push(day);
+              }
+            }
+          }
+
+          if (applied.length > 0) {
+            saveAllState();
+            renderCalendarGrid();
+            triggerHaptic('success');
+            showFb(`Заменены ячейки: ${applied.join(', ')}`);
+            return;
+          }
+
+          showFb('Код не распознан или трек отсутствует в загруженной базе.');
+        }
+
+        /* =====================================================================
+           16. OPTIMIZED 60FPS FX CANVAS (DPR <= 1.5, AUTO-PAUSE ON HIDDEN/MODAL)
+           ===================================================================== */
+        const fxState = {
+          rafId: null,
+          running: false,
+          canvas: document.getElementById('fxCanvas'),
+          ctx: null,
+          w: 0,
+          h: 0,
+          snow: [],
+          sakura: [],
+          lanterns: []
+        };
+
+        function initFxParticles() {
+          if (!fxState.canvas) return;
+          fxState.ctx = fxState.canvas.getContext('2d');
+
+          function resizeFx() {
+            const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+            fxState.w = window.innerWidth;
+            fxState.h = window.innerHeight;
+            fxState.canvas.width = Math.floor(fxState.w * dpr);
+            fxState.canvas.height = Math.floor(fxState.h * dpr);
+            fxState.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          }
+
+          resizeFx();
+          window.addEventListener('resize', resizeFx, { passive: true });
+
+          // 26 lightweight snowflakes
+          for (let i = 0; i < 26; i++) {
+            fxState.snow.push({
+              x: Math.random() * fxState.w,
+              y: Math.random() * fxState.h,
+              r: 1.1 + Math.random() * 2,
+              vy: 0.35 + Math.random() * 0.65,
+              vx: (Math.random() - 0.5) * 0.3,
+              a: 0.25 + Math.random() * 0.5
+            });
+          }
+
+          // 8 sakura petals
+          for (let i = 0; i < 8; i++) {
+            fxState.sakura.push({
+              x: Math.random() * fxState.w,
+              y: Math.random() * fxState.h,
+              size: 3.5 + Math.random() * 2.5,
+              vy: 0.45 + Math.random() * 0.5,
+              vx: -0.25 - Math.random() * 0.35,
+              rot: Math.random() * Math.PI * 2,
+              vrot: (Math.random() - 0.5) * 0.03
+            });
+          }
+
+          // 4 warm floating lanterns
+          for (let i = 0; i < 4; i++) {
+            fxState.lanterns.push({
+              x: (fxState.w / 4) * i + 40 + Math.random() * 40,
+              y: Math.random() * fxState.h,
+              vy: -0.22 - Math.random() * 0.18,
+              phase: Math.random() * Math.PI * 2
+            });
+          }
+
+          document.addEventListener('visibilitychange', syncFxAnimationState);
+          syncFxAnimationState();
+        }
+
+        function fxLoop() {
+          if (!fxState.running) return;
+          const ctx = fxState.ctx;
+          const w = fxState.w;
+          const h = fxState.h;
+          ctx.clearRect(0, 0, w, h);
+
+          // 4 floating lanterns
+          for (let i = 0; i < fxState.lanterns.length; i++) {
+            const l = fxState.lanterns[i];
+            l.y += l.vy;
+            l.phase += 0.015;
+            const lx = l.x + Math.sin(l.phase) * 14;
+            if (l.y < -28) {
+              l.y = h + 28;
+              l.x = Math.random() * w;
+            }
+            ctx.fillStyle = 'rgba(251, 191, 36, 0.16)';
+            ctx.beginPath();
+            ctx.arc(lx, l.y, 16, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = 'rgba(253, 224, 71, 0.72)';
+            ctx.fillRect(lx - 4, l.y - 6, 8, 12);
+          }
+
+          // Snowflakes
+          for (let i = 0; i < fxState.snow.length; i++) {
+            const f = fxState.snow[i];
+            f.y += f.vy;
+            f.x += f.vx;
+            if (f.y > h) { f.y = -4; f.x = Math.random() * w; }
+            if (f.x > w) f.x = 0;
+            if (f.x < 0) f.x = w;
+            ctx.fillStyle = `rgba(254, 243, 199, ${f.a})`;
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // Sakura petals
+          ctx.fillStyle = 'rgba(253, 164, 175, 0.65)';
+          for (let i = 0; i < fxState.sakura.length; i++) {
+            const p = fxState.sakura[i];
+            p.y += p.vy;
+            p.x += p.vx;
+            p.rot += p.vrot;
+            if (p.y > h + 8) { p.y = -8; p.x = Math.random() * w; }
+            if (p.x < -8) p.x = w + 8;
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.beginPath();
+            ctx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+
+          fxState.rafId = requestAnimationFrame(fxLoop);
+        }
+
+        function syncFxAnimationState() {
+          const shouldRun = !document.hidden && !hasOpenModal();
+          if (shouldRun && !fxState.running) {
+            fxState.running = true;
+            fxState.rafId = requestAnimationFrame(fxLoop);
+          } else if (!shouldRun && fxState.running) {
+            fxState.running = false;
+            if (fxState.rafId) {
+              cancelAnimationFrame(fxState.rafId);
+              fxState.rafId = null;
+            }
+          }
+        }
+
+        /* =====================================================================
+           17. EVENT BINDINGS
+           ===================================================================== */
+        document.getElementById('enterCalendarBtn').addEventListener('click', () => {
+          if (state.isLoading || !state.trackPool.length) return;
+          triggerHaptic('light');
+          document.getElementById('preEntryMenu').classList.add('hidden');
+          document.getElementById('calendarScreen').classList.remove('hidden');
+          renderCalendarGrid();
+          updateCountdown();
+          window.scrollTo(0, 0);
+        });
+
+        document.getElementById('backToPreBtn').addEventListener('click', () => {
+          triggerHaptic('light');
+          stopAudio();
+          document.getElementById('calendarScreen').classList.add('hidden');
+          document.getElementById('preEntryMenu').classList.remove('hidden');
+          renderPreEntryUI();
+        });
+
+        document.getElementById('refreshPoolBtn').addEventListener('click', () => runPoolDownload(true));
+        document.getElementById('preRetryBtn').addEventListener('click', () => runPoolDownload(true));
+        document.getElementById('preCodeBtn').addEventListener('click', () => {
+          document.getElementById('codeInput').value = '';
+          document.getElementById('codeFeedback').classList.add('hidden');
+          openModalById('codeModal');
+        });
+
+        // Plaque Tap
+        document.getElementById('emaGrid').addEventListener('click', e => {
+          const btn = e.target.closest('.ema-plaque');
+          if (!btn) return;
+          const day = parseInt(btn.dataset.day, 10);
+          const existing = state.openedDays[String(day)];
+
+          if (existing) {
+            triggerHaptic('light');
+            openTrackModal(day, existing);
+            return;
+          }
+
+          if (day > getMaxUnlockedDay()) {
+            triggerHaptic('warning');
+            btn.classList.remove('shake');
+            void btn.offsetWidth;
+            btn.classList.add('shake');
+            showToast(`🔒 День ${day} откроется ${day} декабря`);
+            return;
+          }
+
+          const picked = pickTrackForDay();
+          if (!picked) {
+            showToast('Нет загруженных треков. Обновите базу.');
+            return;
+          }
+
+          state.openedDays[String(day)] = picked;
+          state.openedHistory.push(String(day));
+          saveAllState();
+          renderCalendarGrid();
+          triggerHaptic('success');
+          openTrackModal(day, picked);
+        });
+
+        // Track Modal Controls
+        document.getElementById('closeTrackModal').addEventListener('click', () => closeModalById('trackModal'));
+
+        document.getElementById('ymLinkBtn').addEventListener('click', e => {
+          if (!state.currentTrack) return;
+          openExternalYandexLink(e, getYandexMusicUrl(state.currentTrack.artist, state.currentTrack.title));
+        });
+
+        document.getElementById('tmPlayBtn').addEventListener('click', () => {
+          if (!state.currentTrack) return;
+          triggerHaptic('light');
+          if (audioEl.paused) {
+            playTrackPreviewSync(state.currentTrack);
+          } else {
+            audioEl.pause();
+          }
+        });
+
+        document.getElementById('tmSeekBar').addEventListener('input', e => {
+          const dur = audioEl.duration || 30;
+          audioEl.currentTime = (Number(e.target.value) / 100) * dur;
+        });
+
+        document.getElementById('tmVolumeBar').addEventListener('input', e => {
+          audioEl.volume = Number(e.target.value);
+        });
+
+        let copyBtnTimer = null;
+        document.getElementById('tmCopyBtn').addEventListener('click', async () => {
+          if (!state.currentTrack || !state.currentDay) return;
+          const text = buildTrackShareText(state.currentDay, state.currentTrack);
+          const ok = await copyTextReliable(text);
+          if (ok) {
+            triggerHaptic('success');
+            showToast('Трек и ссылка скопированы 📋');
+            const btn = document.getElementById('tmCopyBtn');
+            btn.textContent = '✅ Скопировано';
+            clearTimeout(copyBtnTimer);
+            copyBtnTimer = setTimeout(() => { btn.textContent = '📋 Копировать'; }, 2000);
+          }
+        });
+
+        document.getElementById('tmShareTgBtn').addEventListener('click', () => {
+          if (!state.currentTrack || !state.currentDay) return;
+          const text = buildTrackShareText(state.currentDay, state.currentTrack);
+          const ymUrl = getYandexMusicUrl(state.currentTrack.artist, state.currentTrack.title);
+          shareViaTelegramOrModal(`${state.currentTrack.artist} — ${state.currentTrack.title}`, text, ymUrl);
+        });
+
+        document.getElementById('tmPngBtn').addEventListener('click', () => {
+          if (state.currentTrack && state.currentDay) {
+            generatePngCard(state.currentDay, state.currentTrack);
+          }
+        });
+
+        // Catalog Modal Controls
+        document.getElementById('openCatalogBtn').addEventListener('click', () => {
+          triggerHaptic('light');
+          renderCatalogChips();
+          renderCatalog();
+          openModalById('catalogModal');
+        });
+        document.getElementById('closeCatalogModal').addEventListener('click', () => closeModalById('catalogModal'));
+        document.getElementById('catSearch').addEventListener('input', renderCatalog);
+
+        document.getElementById('catArtistChips').addEventListener('click', e => {
+          const chip = e.target.closest('.filter-chip');
+          if (!chip) return;
+          triggerHaptic('light');
+          state.catalogArtistFilter = chip.dataset.artist || 'all';
+          renderCatalogChips();
+          renderCatalog();
+        });
+
+        document.getElementById('catalogList').addEventListener('click', e => {
+          const ymLink = e.target.closest('.catalog-ym-btn');
+          if (ymLink) {
+            openExternalYandexLink(e, ymLink.dataset.ymUrl || ymLink.href);
+            return;
+          }
+
+          const btn = e.target.closest('.catalog-play-btn');
+          if (!btn) return;
+          triggerHaptic('light');
+          const id = btn.dataset.playId;
+          const track = state.trackPool.find(t => t.id === id);
+          if (!track) return;
+
+          if (state.catalogPlayingId === id && !audioEl.paused) {
+            stopAudio();
+          } else {
+            state.catalogPlayingId = id;
+            playTrackPreviewSync(track);
+          }
+          renderCatalog();
+        });
+
+        // Summary Modal Controls
+        document.getElementById('openSummaryBtn').addEventListener('click', () => {
+          triggerHaptic('light');
+          renderSummary();
+          openModalById('summaryModal');
+        });
+        document.getElementById('closeSummaryModal').addEventListener('click', () => closeModalById('summaryModal'));
+        document.getElementById('sumShareTgBtn').addEventListener('click', () => {
+          shareViaTelegramOrModal('Итоги: Путь к Фудзияме', buildSummaryShareText(), 'https://t.me');
+        });
+
+        // Share Modal Controls
+        document.getElementById('closeShareModal').addEventListener('click', () => closeModalById('shareModal'));
+        document.getElementById('shareNativeBtn').addEventListener('click', async () => {
+          triggerHaptic('light');
+          if (navigator.share) {
+            try {
+              await navigator.share({
+                title: currentSharePayload.title,
+                text: currentSharePayload.text,
+                url: currentSharePayload.url
+              });
+              return;
+            } catch (e) {
+              if (e && e.name === 'AbortError') return;
+            }
+          }
+          const ok = await copyTextReliable(currentSharePayload.text);
+          if (ok) showToast('Системное меню недоступно — текст скопирован 📋');
+        });
+        document.getElementById('shareCopyBtn').addEventListener('click', async () => {
+          const ok = await copyTextReliable(currentSharePayload.text);
+          if (ok) {
+            triggerHaptic('success');
+            showToast('Текст скопирован 📋');
+          }
+        });
+
+        // Copy Fallback Modal Controls
+        document.getElementById('closeCopyFallbackModal').addEventListener('click', () => closeModalById('copyFallbackModal'));
+        document.getElementById('copyFallbackSelectBtn').addEventListener('click', () => {
+          const ta = document.getElementById('copyFallbackTextarea');
+          if (!ta) return;
+          ta.focus();
+          ta.select();
+          ta.setSelectionRange(0, 99999);
+          showToast('Текст выделен — нажмите «Копировать»');
+        });
+
+        // Postcard Modal Controls
+        document.getElementById('closePostcardModal').addEventListener('click', () => closeModalById('postcardModal'));
+        document.getElementById('postcardCloseBtn2').addEventListener('click', () => closeModalById('postcardModal'));
+
+        document.getElementById('postcardDownloadBtn').addEventListener('click', () => {
+          triggerHaptic('success');
+          if (!currentPostcardDataUrl) return;
+          try {
+            const canvas = document.getElementById('postcardCanvas');
+            if (canvas.toBlob) {
+              canvas.toBlob(blob => {
+                if (!blob) return;
+                const blobUrl = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = blobUrl;
+                a.download = `fuji-day-${currentPostcardDay}.png`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                setTimeout(() => URL.revokeObjectURL(blobUrl), 4000);
+                showToast('Открытка PNG сохранена 💾');
+              }, 'image/png');
+              return;
+            }
+          } catch (e) {}
+
+          const a = document.createElement('a');
+          a.href = currentPostcardDataUrl;
+          a.download = `fuji-day-${currentPostcardDay}.png`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          showToast('Открытка PNG сохранена 💾');
+        });
+
+        document.getElementById('postcardShareBtn').addEventListener('click', () => {
+          triggerHaptic('light');
+          const canvas = document.getElementById('postcardCanvas');
+          if (navigator.share && canvas.toBlob) {
+            canvas.toBlob(async blob => {
+              if (!blob) {
+                showToast('Зажмите картинку, чтобы сохранить в галерею');
+                return;
+              }
+              try {
+                const file = new File([blob], `fuji-day-${currentPostcardDay}.png`, { type: 'image/png' });
+                if (!navigator.canShare || navigator.canShare({ files: [file] })) {
+                  await navigator.share({
+                    files: [file],
+                    title: 'Путь к Фудзияме',
+                    text: currentPostcardTrack
+                      ? `⛩️ ${currentPostcardDay} Декабря: ${currentPostcardTrack.artist} — ${currentPostcardTrack.title}`
+                      : '⛩️ Открытка Путь к Фудзияме'
+                  });
+                  return;
+                }
+              } catch (e) {
+                if (e && e.name === 'AbortError') return;
+              }
+              showToast('Зажмите картинку, чтобы сохранить в галерею');
+            }, 'image/png');
+          } else {
+            showToast('Зажмите картинку, чтобы сохранить в галерею');
+          }
+        });
+
+        // Code Modal Controls
+        document.getElementById('openCodeBtn').addEventListener('click', () => {
+          triggerHaptic('light');
+          document.getElementById('codeInput').value = '';
+          document.getElementById('codeFeedback').classList.add('hidden');
+          openModalById('codeModal');
+        });
+        document.getElementById('closeCodeModal').addEventListener('click', () => closeModalById('codeModal'));
+        document.getElementById('applyCodeBtn').addEventListener('click', handleCodeSubmit);
+
+        // Close any modal on backdrop tap
+        document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+          backdrop.addEventListener('click', e => {
+            if (e.target !== backdrop) return;
+            closeModalById(backdrop.id);
+          });
+        });
+
+        /* =====================================================================
+           18. BOOTSTRAP
+           ===================================================================== */
+        loadTelegramSdkAsync();
+        loadSavedState();
+        initFxParticles();
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        if (state.trackPool.length > 0) {
+          state.completedArtists = ARTISTS.length;
+          ARTISTS.forEach(a => {
+            const c = state.trackPool.filter(t => t.artist === a).length;
+            state.artistStatus[a] = { status: c > 0 ? 'done' : 'fail', count: c };
+          });
+          renderPreEntryUI('Все треки проверены и готовы!');
+        } else {
+          renderPreEntryUI();
+          setTimeout(() => runPoolDownload(false), 120);
+        }
+      } catch (err) {
+        showErrorBanner(err && err.message ? err.message : String(err));
+      }
+    });
+  </script>
+</body>
+</html>
