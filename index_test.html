@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Путь к Фудзияме — TEST v3.14</title>
+  <title>Путь к Фудзияме — TEST v3.15</title>
   <style>
     /* =========================================================================
        1. BASE RESET & MOBILE OVERFLOW LOCK
@@ -714,7 +714,7 @@
     <div class="pre-card">
       <div class="hanko-crest">富士</div>
       <h1 class="pre-title">Путь к Фудзияме</h1>
-      <div class="pre-subtitle">ТЕСТОВАЯ СБОРКА v3.14 • Живые превью + резервный синтезатор при блокировке</div>
+      <div class="pre-subtitle">ТЕСТОВАЯ СБОРКА v3.15 • Единые доли редкостей для каждого артиста</div>
 
       <div class="pre-box">
         <div class="pre-status-row">
@@ -1143,7 +1143,7 @@
   <script>
     document.addEventListener('DOMContentLoaded', function () {
       try {
-        const STORAGE_PREFIX = 'fuji_v314_test_';
+        const STORAGE_PREFIX = 'fuji_v315_test_';
         const STORAGE_KEYS = {
           POOL: STORAGE_PREFIX + 'pool',
           STATE: STORAGE_PREFIX + 'state',
@@ -1900,27 +1900,40 @@
           consolidateFeats();
           ARTISTS.forEach(artist => {
             const tracks = state.trackPool.filter(t => getTrackArtistsList(t)[0] === artist);
+            if (!tracks.length) return;
             const claimedTargets = new Set();
-            let rank = 0;
+
+            // First mark fixed Unique cards so non-unique pool size is measured evenly
+            const nonUniqueTracks = [];
             tracks.forEach(t => {
               const uIdx = matchUniqueTargetIndex(artist, t.title);
               if (uIdx !== -1 && !claimedTargets.has(uIdx)) {
                 claimedTargets.add(uIdx);
                 t.rarity = 'unique';
-                return;
+              } else {
+                nonUniqueTracks.push(t);
               }
+            });
+
+            // Identical proportional distribution for every artist:
+            // ~5% Mythic (min 1 if >= 6 tracks), ~10% Legendary, ~18% Epic, ~27% Rare, ~40% Common
+            const total = nonUniqueTracks.length;
+            const mythicCount = total >= 12 ? Math.max(1, Math.round(total * 0.05)) : (total >= 6 ? 1 : 0);
+            const legCount = total >= 8 ? Math.max(1, Math.round(total * 0.10)) : 0;
+            const epicCount = total >= 5 ? Math.max(1, Math.round(total * 0.18)) : 0;
+            const rareCount = total >= 3 ? Math.max(1, Math.round(total * 0.27)) : 0;
+
+            nonUniqueTracks.forEach((t, idx) => {
               const boosted = getBoostedRarity(artist, t.title);
               if (boosted) {
                 t.rarity = boosted;
-                rank++;
                 return;
               }
-              // Balanced rarity tiers: 2 Mythic, 2 Legendary, 4 Epic, 10 Rare, rest Common
-              t.rarity = rank <= 1 ? 'mythic'
-                : rank <= 3 ? 'legendary'
-                : rank <= 7 ? 'epic'
-                : rank <= 17 ? 'rare' : 'common';
-              rank++;
+              if (idx < mythicCount) t.rarity = 'mythic';
+              else if (idx < mythicCount + legCount) t.rarity = 'legendary';
+              else if (idx < mythicCount + legCount + epicCount) t.rarity = 'epic';
+              else if (idx < mythicCount + legCount + epicCount + rareCount) t.rarity = 'rare';
+              else t.rarity = 'common';
             });
           });
         }
