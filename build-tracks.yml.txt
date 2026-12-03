@@ -1,0 +1,39 @@
+name: Build tracks.json
+
+on:
+  push:
+    paths:
+      - 'build_tracks_json.py'
+      - '.github/workflows/build-tracks.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-tracks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run build_tracks_json.py
+        run: python build_tracks_json.py
+
+      - name: Commit and push tracks.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tracks.json
+          if git diff --cached --quiet; then
+            echo "tracks.json без изменений"
+          else
+            git commit -m "Build tracks.json from build_tracks_json.py"
+            git push
+          fi
+ 
