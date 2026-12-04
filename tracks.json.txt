@@ -1,4 +1,4 @@
-
+}
   "schemaVersion": "3.26",
   "generatedAt": "2026-12-04T06:23:46.211Z",
   "summary": {
