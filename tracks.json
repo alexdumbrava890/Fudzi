@@ -1,85 +1,35 @@
 {
   "schemaVersion": "3.26",
-  "generatedAt": "2026-12-04T06:23:46.211Z",
+  "generatedAt": "2026-12-15T00:00:00.000Z",
   "summary": {
-    "totalTracks": 592,
-    "totalFeats": 112,
+    "totalTracks": 625,
+    "totalFeats": 122,
     "byRarity": {
-      "unique": 16,
-      "mythic": 37,
-      "legendary": 66,
-      "epic": 139,
-      "rare": 167,
-      "common": 167
+      "unique": 19,
+      "mythic": 41,
+      "legendary": 69,
+      "epic": 148,
+      "rare": 177,
+      "common": 171
     },
     "bySource": {
       "itunes": 71,
       "deezer": 521,
-      "other": 0
+      "other": 33
     },
     "missingUniques": [],
     "byArtist": {
       "Три дня дождя": {
-        "total": 56,
-        "feats": 30,
-        "unique": 1,
-        "mythic": 3,
-        "legendary": 5,
-        "epic": 27,
-        "rare": 12,
-        "common": 8
-      },
-      "playingtheangel": {
-        "total": 64,
-        "feats": 29,
-        "unique": 2,
-        "mythic": 3,
-        "legendary": 5,
-        "epic": 10,
-        "rare": 21,
-        "common": 23
-      },
-      "МУККА": {
-        "total": 51,
-        "feats": 15,
-        "unique": 2,
-        "mythic": 3,
-        "legendary": 5,
-        "epic": 13,
-        "rare": 16,
-        "common": 12
-      },
-      "pyrokinesis": {
-        "total": 57,
-        "feats": 18,
-        "unique": 2,
-        "mythic": 3,
-        "legendary": 5,
-        "epic": 12,
+        "total": 71,
+        "feats": 36,
+        "unique": 3,
+        "mythic": 5,
+        "legendary": 6,
+        "epic": 30,
         "rare": 17,
-        "common": 18
+        "common": 10
       },
-      "гнилаялирика": {
-        "total": 51,
-        "feats": 20,
-        "unique": 1,
-        "mythic": 3,
-        "legendary": 5,
-        "epic": 8,
-        "rare": 14,
-        "common": 20
-      },
-      "Pepel Nahudi": {
-        "total": 41,
-        "feats": 5,
-        "unique": 1,
-        "mythic": 3,
-        "legendary": 5,
-        "epic": 9,
-        "rare": 11,
-        "common": 12
-      },
-      "Нервы": {
+      "Макс Корж": {
         "total": 40,
         "feats": 0,
         "unique": 1,
@@ -89,29 +39,19 @@
         "rare": 11,
         "common": 11
       },
-      "тринадцать карат": {
-        "total": 43,
-        "feats": 7,
-        "unique": 1,
+      "МУККА": {
+        "total": 52,
+        "feats": 16,
+        "unique": 2,
         "mythic": 3,
-        "legendary": 5,
+        "legendary": 6,
         "epic": 13,
-        "rare": 11,
-        "common": 10
+        "rare": 16,
+        "common": 12
       },
-      "aikko": {
-        "total": 64,
-        "feats": 28,
-        "unique": 1,
-        "mythic": 3,
-        "legendary": 5,
-        "epic": 9,
-        "rare": 19,
-        "common": 27
-      },
-      "Джизус": {
+      "Нервы": {
         "total": 40,
-        "feats": 1,
+        "feats": 0,
         "unique": 1,
         "mythic": 3,
         "legendary": 5,
@@ -129,6 +69,56 @@
         "rare": 13,
         "common": 11
       },
+      "Pepel Nahudi": {
+        "total": 41,
+        "feats": 5,
+        "unique": 1,
+        "mythic": 3,
+        "legendary": 5,
+        "epic": 9,
+        "rare": 11,
+        "common": 12
+      },
+      "pyrokinesis": {
+        "total": 57,
+        "feats": 18,
+        "unique": 2,
+        "mythic": 3,
+        "legendary": 6,
+        "epic": 11,
+        "rare": 17,
+        "common": 18
+      },
+      "Джизус": {
+        "total": 40,
+        "feats": 1,
+        "unique": 1,
+        "mythic": 3,
+        "legendary": 5,
+        "epic": 9,
+        "rare": 11,
+        "common": 11
+      },
+      "тринадцать карат": {
+        "total": 43,
+        "feats": 7,
+        "unique": 2,
+        "mythic": 3,
+        "legendary": 5,
+        "epic": 12,
+        "rare": 11,
+        "common": 10
+      },
+      "playingtheangel": {
+        "total": 82,
+        "feats": 33,
+        "unique": 3,
+        "mythic": 5,
+        "legendary": 7,
+        "epic": 16,
+        "rare": 26,
+        "common": 25
+      },
       "неисправность": {
         "total": 21,
         "feats": 8,
@@ -139,16 +129,6 @@
         "rare": 3,
         "common": 3
       },
-      "Макс Корж": {
-        "total": 40,
-        "feats": 0,
-        "unique": 1,
-        "mythic": 3,
-        "legendary": 5,
-        "epic": 9,
-        "rare": 11,
-        "common": 11
-      },
       "Роки": {
         "total": 46,
         "feats": 9,
@@ -158,6 +138,116 @@
         "epic": 10,
         "rare": 15,
         "common": 12
+      },
+      "aikko": {
+        "total": 64,
+        "feats": 28,
+        "unique": 1,
+        "mythic": 3,
+        "legendary": 5,
+        "epic": 9,
+        "rare": 19,
+        "common": 27
+      },
+      "гнилаялирика": {
+        "total": 52,
+        "feats": 21,
+        "unique": 1,
+        "mythic": 3,
+        "legendary": 5,
+        "epic": 9,
+        "rare": 14,
+        "common": 20
+      },
+      "MONA": {
+        "total": 1,
+        "feats": 1,
+        "unique": 0,
+        "mythic": 1,
+        "legendary": 0,
+        "epic": 0,
+        "rare": 0,
+        "common": 0
+      },
+      "Toni Raut": {
+        "total": 1,
+        "feats": 1,
+        "unique": 0,
+        "mythic": 0,
+        "legendary": 1,
+        "epic": 0,
+        "rare": 0,
+        "common": 0
+      },
+      "STED.D": {
+        "total": 1,
+        "feats": 1,
+        "unique": 0,
+        "mythic": 0,
+        "legendary": 0,
+        "epic": 1,
+        "rare": 0,
+        "common": 0
+      },
+      "Lida": {
+        "total": 1,
+        "feats": 1,
+        "unique": 0,
+        "mythic": 0,
+        "legendary": 0,
+        "epic": 1,
+        "rare": 0,
+        "common": 0
+      },
+      "LYRIQ": {
+        "total": 1,
+        "feats": 1,
+        "unique": 0,
+        "mythic": 0,
+        "legendary": 0,
+        "epic": 1,
+        "rare": 0,
+        "common": 0
+      },
+      "HOFMANNITA": {
+        "total": 1,
+        "feats": 1,
+        "unique": 0,
+        "mythic": 0,
+        "legendary": 0,
+        "epic": 0,
+        "rare": 1,
+        "common": 0
+      },
+      "Брутто": {
+        "total": 1,
+        "feats": 1,
+        "unique": 0,
+        "mythic": 0,
+        "legendary": 0,
+        "epic": 1,
+        "rare": 0,
+        "common": 0
+      },
+      "Копюшон Ноу Мо": {
+        "total": 1,
+        "feats": 1,
+        "unique": 0,
+        "mythic": 0,
+        "legendary": 0,
+        "epic": 1,
+        "rare": 0,
+        "common": 0
+      },
+      "Polovinka": {
+        "total": 1,
+        "feats": 1,
+        "unique": 0,
+        "mythic": 0,
+        "legendary": 0,
+        "epic": 1,
+        "rare": 0,
+        "common": 0
       }
     },
     "featPairs": [
@@ -1640,15 +1730,16 @@
     },
     {
       "id": "tr_dvrn7z_отпечатки",
-      "artist": "Три дня дождя × Mona",
+      "artist": "Три дня дождя × MONA",
       "artists": [
-        "Три дня дождя"
+        "Три дня дождя",
+        "MONA"
       ],
       "isFeat": true,
       "hasGuestFeat": true,
       "title": "Отпечатки",
       "album": "У ЧАСТЬ ВТОРАЯ",
-      "rarity": "legendary",
+      "rarity": "mythic",
       "source": "deezer",
       "previewUrl": "https://cdnt-preview.dzcdn.net/api/1/1/0/9/6/0/096b4f42e03538e6223a6ab17cd27efa.mp3?hdnea=exp=1796334614~acl=/api/1/1/0/9/6/0/096b4f42e03538e6223a6ab17cd27efa.mp3*~data=user_id=0,application_id=42~hmac=97488461a250c8d6730a844d0ed7c2f5925191e2f561a0c8a2bc11eb7e452b9a",
       "artworkUrl": "https://cdn-images.dzcdn.net/images/cover/2c0cf55258115330ff9549e6632fa6eb/500x500-000000-80-0-0.jpg",
@@ -2912,7 +3003,7 @@
       "hasGuestFeat": false,
       "title": "Скоро лето",
       "album": "У ЧАСТЬ ВТОРАЯ",
-      "rarity": "epic",
+      "rarity": "legendary",
       "source": "deezer",
       "previewUrl": "https://cdnt-preview.dzcdn.net/api/1/1/0/d/b/0/0dbf80c37a2ff248bb1f024449643993.mp3?hdnea=exp=1796334614~acl=/api/1/1/0/d/b/0/0dbf80c37a2ff248bb1f024449643993.mp3*~data=user_id=0,application_id=42~hmac=65d3e6157b1a35d17ad53baa624a1c2c43a79acc7e0ce5153f3a8101886edf8a",
       "artworkUrl": "https://cdn-images.dzcdn.net/images/cover/2c0cf55258115330ff9549e6632fa6eb/500x500-000000-80-0-0.jpg",
@@ -3275,7 +3366,7 @@
       "hasGuestFeat": true,
       "title": "Ради чего?",
       "album": "У ЧАСТЬ ВТОРАЯ",
-      "rarity": "epic",
+      "rarity": "unique",
       "source": "itunes",
       "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c0/c4/27/c0c427a1-5608-e5a5-8d22-6b8ee48f2ff5/mzaf_8467434643735950853.plus.aac.p.m4a",
       "artworkUrl": "https://cdn-images.dzcdn.net/images/cover/2c0cf55258115330ff9549e6632fa6eb/500x500-000000-80-0-0.jpg",
@@ -3604,7 +3695,7 @@
       "hasGuestFeat": true,
       "title": "Магазин",
       "album": "У ЧАСТЬ ПЕРВАЯ",
-      "rarity": "epic",
+      "rarity": "legendary",
       "source": "itunes",
       "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b6/88/ef/b688efb2-fc5e-8f17-6a42-9d2ccba2c9e3/mzaf_6741297089291625377.plus.aac.p.m4a",
       "artworkUrl": "https://cdn-images.dzcdn.net/images/cover/676bae03f0a27435abf0d6c3ff2689f7/500x500-000000-80-0-0.jpg",
@@ -5255,7 +5346,7 @@
       "hasGuestFeat": false,
       "title": "У",
       "album": "У ЧАСТЬ ПЕРВАЯ",
-      "rarity": "rare",
+      "rarity": "unique",
       "source": "deezer",
       "previewUrl": "https://cdnt-preview.dzcdn.net/api/1/1/f/9/3/0/f9317b6ceaa2812b4e977abe4123f5a1.mp3?hdnea=exp=1796334614~acl=/api/1/1/f/9/3/0/f9317b6ceaa2812b4e977abe4123f5a1.mp3*~data=user_id=0,application_id=42~hmac=3914e8b9fba000b1c669b072190b5fc67ae1d2fb786511126cb2212f73f9c403",
       "artworkUrl": "https://cdn-images.dzcdn.net/images/cover/676bae03f0a27435abf0d6c3ff2689f7/500x500-000000-80-0-0.jpg",
@@ -10741,6 +10832,610 @@
       "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b0/ef/ce/b0efced8-3944-2ace-7751-2ed97127dde0/mzaf_1430955293660741790.plus.aac.p.m4a",
       "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/d9/34/fb/d934fb65-aade-2847-f16f-5d8993f17e85/cover.jpg/400x400bb.jpg",
       "artworkFallbackUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/d9/34/fb/d934fb65-aade-2847-f16f-5d8993f17e85/cover.jpg/100x100bb.jpg"
+    },
+    {
+      "id": "catalog_b3f5638_playingtheangel",
+      "artist": "playingtheangel",
+      "artists": [
+        "playingtheangel"
+      ],
+      "isFeat": false,
+      "hasGuestFeat": false,
+      "title": "Печенька с предсказанием",
+      "album": "Амбивалентность",
+      "rarity": "mythic",
+      "source": "other",
+      "previewUrl": "",
+      "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/2c/f6/47/2cf647bf-a0a1-70df-0c62-deda0883d5fd/4660275385828.jpg/1000x1000bb.jpg",
+      "artworkFallbackUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/2c/f6/47/2cf647bf-a0a1-70df-0c62-deda0883d5fd/4660275385828.jpg/1000x1000bb.jpg",
+      "playsRank": 0,
+      "catalogOnly": true
+    },
+    {
+      "id": "catalog_9cc30a9_playingtheangel",
+      "artist": "playingtheangel",
+      "artists": [
+        "playingtheangel"
+      ],
+      "isFeat": false,
+      "hasGuestFeat": false,
+      "title": "День всех невлюблённых",
+      "album": "Амбивалентность",
+      "rarity": "epic",
+      "source": "other",
+      "previewUrl": "",
+      "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/2c/f6/47/2cf647bf-a0a1-70df-0c62-deda0883d5fd/4660275385828.jpg/1000x1000bb.jpg",
+      "artworkFallbackUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/2c/f6/47/2cf647bf-a0a1-70df-0c62-deda0883d5fd/4660275385828.jpg/1000x1000bb.jpg",
+      "playsRank": 0,
+      "catalogOnly": true
+    },
+    {
+      "id": "catalog_09e6124_playingtheangel",
+      "artist": "playingtheangel",
+      "artists": [
+        "playingtheangel"
+      ],
+      "isFeat": false,
+      "hasGuestFeat": false,
+      "title": "Цинга",
+      "album": "Амбивалентность",
+      "rarity": "epic",
+      "source": "other",
+      "previewUrl": "",
+      "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/2c/f6/47/2cf647bf-a0a1-70df-0c62-deda0883d5fd/4660275385828.jpg/1000x1000bb.jpg",
+      "artworkFallbackUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/2c/f6/47/2cf647bf-a0a1-70df-0c62-deda0883d5fd/4660275385828.jpg/1000x1000bb.jpg",
+      "playsRank": 0,
+      "catalogOnly": true
+    },
+    {
+      "id": "catalog_896c125_playingtheangel",
+      "artist": "playingtheangel",
+      "artists": [
+        "playingtheangel"
+      ],
+      "isFeat": false,
+      "hasGuestFeat": false,
+      "title": "Газ",
+      "album": "Амбивалентность",
+      "rarity": "rare",
+      "source": "other",
+      "previewUrl": "",
+      "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/2c/f6/47/2cf647bf-a0a1-70df-0c62-deda0883d5fd/4660275385828.jpg/1000x1000bb.jpg",
+      "artworkFallbackUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/2c/f6/47/2cf647bf-a0a1-70df-0c62-deda0883d5fd/4660275385828.jpg/1000x1000bb.jpg",
+      "playsRank": 0,
+      "catalogOnly": true
+    },
+    {
+      "id": "catalog_a84ed58_playingtheangel",
+      "artist": "playingtheangel",
+      "artists": [
+        "playingtheangel"
+      ],
+      "isFeat": false,
+      "hasGuestFeat": false,
+      "title": "Большой жирный босс",
+      "album": "Амбивалентность",
+      "rarity": "common",
+      "source": "other",
+      "previewUrl": "",
+      "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/2c/f6/47/2cf647bf-a0a1-70df-0c62-deda0883d5fd/4660275385828.jpg/1000x1000bb.jpg",
+      "artworkFallbackUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/2c/f6/47/2cf647bf-a0a1-70df-0c62-deda0883d5fd/4660275385828.jpg/1000x1000bb.jpg",
+      "playsRank": 0,
+      "catalogOnly": true
+    },
+    {
+      "id": "catalog_50aed37_playingtheangel",
+      "artist": "playingtheangel",
+      "artists": [
+        "playingtheangel"
+      ],
+      "isFeat": false,
+      "hasGuestFeat": false,
+      "title": "Наедаюсь искусством",
+      "album": "Амбивалентность",
+      "rarity": "epic",
+      "source": "other",
+      "previewUrl": "",
+      "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/2c/f6/47/2cf647bf-a0a1-70df-0c62-deda0883d5fd/4660275385828.jpg/1000x1000bb.jpg",
+      "artworkFallbackUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/2c/f6/47/2cf647bf-a0a1-70df-0c62-deda0883d5fd/4660275385828.jpg/1000x1000bb.jpg",
+      "playsRank": 0,
+      "catalogOnly": true
+    },
+    {
+      "id": "catalog_fdbe1e1_playingtheangel",
+      "artist": "playingtheangel",
+      "artists": [
+        "playingtheangel"
+      ],
+      "isFeat": false,
+      "hasGuestFeat": false,
+      "title": "На коврике",
+      "album": "Амбивалентность",
+      "rarity": "rare",
+      "source": "other",
+      "previewUrl": "",
+      "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/2c/f6/47/2cf647bf-a0a1-70df-0c62-deda0883d5fd/4660275385828.jpg/1000x1000bb.jpg",
+      "artworkFallbackUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/2c/f6/47/2cf647bf-a0a1-70df-0c62-deda0883d5fd/4660275385828.jpg/1000x1000bb.jpg",
+      "playsRank": 0,
+      "catalogOnly": true
+    },
+    {
+      "id": "catalog_c2552c0_playingtheangel",
+      "artist": "playingtheangel",
+      "artists": [
+        "playingtheangel"
+      ],
+      "isFeat": false,
+      "hasGuestFeat": false,
+      "title": "Амбивалентность",
+      "album": "Амбивалентность",
+      "rarity": "epic",
+      "source": "other",
+      "previewUrl": "",
+      "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/2c/f6/47/2cf647bf-a0a1-70df-0c62-deda0883d5fd/4660275385828.jpg/1000x1000bb.jpg",
+      "artworkFallbackUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/2c/f6/47/2cf647bf-a0a1-70df-0c62-deda0883d5fd/4660275385828.jpg/1000x1000bb.jpg",
+      "playsRank": 0,
+      "catalogOnly": true
+    },
+    {
+      "id": "catalog_c61a2c4_playingtheangel",
+      "artist": "playingtheangel",
+      "artists": [
+        "playingtheangel"
+      ],
+      "isFeat": false,
+      "hasGuestFeat": false,
+      "title": "Импульс",
+      "album": "Амбивалентность",
+      "rarity": "rare",
+      "source": "other",
+      "previewUrl": "",
+      "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/2c/f6/47/2cf647bf-a0a1-70df-0c62-deda0883d5fd/4660275385828.jpg/1000x1000bb.jpg",
+      "artworkFallbackUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/2c/f6/47/2cf647bf-a0a1-70df-0c62-deda0883d5fd/4660275385828.jpg/1000x1000bb.jpg",
+      "playsRank": 0,
+      "catalogOnly": true
+    },
+    {
+      "id": "catalog_33b56f5_playingtheangel",
+      "artist": "playingtheangel × Toni Raut",
+      "artists": [
+        "playingtheangel",
+        "Toni Raut"
+      ],
+      "isFeat": true,
+      "hasGuestFeat": true,
+      "title": "Нейронные дорожки",
+      "album": "Амбивалентность",
+      "rarity": "legendary",
+      "source": "other",
+      "previewUrl": "",
+      "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/2c/f6/47/2cf647bf-a0a1-70df-0c62-deda0883d5fd/4660275385828.jpg/1000x1000bb.jpg",
+      "artworkFallbackUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/2c/f6/47/2cf647bf-a0a1-70df-0c62-deda0883d5fd/4660275385828.jpg/1000x1000bb.jpg",
+      "playsRank": 0,
+      "catalogOnly": true
+    },
+    {
+      "id": "catalog_943f3ff_playingtheangel",
+      "artist": "playingtheangel",
+      "artists": [
+        "playingtheangel"
+      ],
+      "isFeat": false,
+      "hasGuestFeat": false,
+      "title": "мусор",
+      "album": "Амбивалентность",
+      "rarity": "mythic",
+      "source": "other",
+      "previewUrl": "",
+      "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/2c/f6/47/2cf647bf-a0a1-70df-0c62-deda0883d5fd/4660275385828.jpg/1000x1000bb.jpg",
+      "artworkFallbackUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/2c/f6/47/2cf647bf-a0a1-70df-0c62-deda0883d5fd/4660275385828.jpg/1000x1000bb.jpg",
+      "playsRank": 0,
+      "catalogOnly": true
+    },
+    {
+      "id": "catalog_9eb6460_playingtheangel",
+      "artist": "playingtheangel × гнилаялирика",
+      "artists": [
+        "playingtheangel",
+        "гнилаялирика"
+      ],
+      "isFeat": true,
+      "hasGuestFeat": true,
+      "title": "Сам решу",
+      "album": "Амбивалентность",
+      "rarity": "epic",
+      "source": "other",
+      "previewUrl": "",
+      "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/2c/f6/47/2cf647bf-a0a1-70df-0c62-deda0883d5fd/4660275385828.jpg/1000x1000bb.jpg",
+      "artworkFallbackUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/2c/f6/47/2cf647bf-a0a1-70df-0c62-deda0883d5fd/4660275385828.jpg/1000x1000bb.jpg",
+      "playsRank": 0,
+      "catalogOnly": true
+    },
+    {
+      "id": "catalog_988355b_playingtheangel",
+      "artist": "playingtheangel",
+      "artists": [
+        "playingtheangel"
+      ],
+      "isFeat": false,
+      "hasGuestFeat": false,
+      "title": "Голод",
+      "album": "Амбивалентность",
+      "rarity": "rare",
+      "source": "other",
+      "previewUrl": "",
+      "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/2c/f6/47/2cf647bf-a0a1-70df-0c62-deda0883d5fd/4660275385828.jpg/1000x1000bb.jpg",
+      "artworkFallbackUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/2c/f6/47/2cf647bf-a0a1-70df-0c62-deda0883d5fd/4660275385828.jpg/1000x1000bb.jpg",
+      "playsRank": 0,
+      "catalogOnly": true
+    },
+    {
+      "id": "catalog_97c2f41_playingtheangel",
+      "artist": "playingtheangel × STED.D",
+      "artists": [
+        "playingtheangel",
+        "STED.D"
+      ],
+      "isFeat": true,
+      "hasGuestFeat": true,
+      "title": "Из России с любовью",
+      "album": "Амбивалентность",
+      "rarity": "epic",
+      "source": "other",
+      "previewUrl": "",
+      "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/2c/f6/47/2cf647bf-a0a1-70df-0c62-deda0883d5fd/4660275385828.jpg/1000x1000bb.jpg",
+      "artworkFallbackUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/2c/f6/47/2cf647bf-a0a1-70df-0c62-deda0883d5fd/4660275385828.jpg/1000x1000bb.jpg",
+      "playsRank": 0,
+      "catalogOnly": true
+    },
+    {
+      "id": "catalog_364e0e1_playingtheangel",
+      "artist": "playingtheangel",
+      "artists": [
+        "playingtheangel"
+      ],
+      "isFeat": false,
+      "hasGuestFeat": false,
+      "title": "Иди за мной",
+      "album": "Амбивалентность",
+      "rarity": "unique",
+      "source": "other",
+      "previewUrl": "",
+      "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/2c/f6/47/2cf647bf-a0a1-70df-0c62-deda0883d5fd/4660275385828.jpg/1000x1000bb.jpg",
+      "artworkFallbackUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/2c/f6/47/2cf647bf-a0a1-70df-0c62-deda0883d5fd/4660275385828.jpg/1000x1000bb.jpg",
+      "playsRank": 0,
+      "catalogOnly": true
+    },
+    {
+      "id": "catalog_bc3edd0_playingtheangel",
+      "artist": "playingtheangel × МУККА",
+      "artists": [
+        "playingtheangel",
+        "МУККА"
+      ],
+      "isFeat": true,
+      "hasGuestFeat": true,
+      "title": "Всегда буду с тобой",
+      "album": "Амбивалентность",
+      "rarity": "legendary",
+      "source": "other",
+      "previewUrl": "",
+      "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/2c/f6/47/2cf647bf-a0a1-70df-0c62-deda0883d5fd/4660275385828.jpg/1000x1000bb.jpg",
+      "artworkFallbackUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/2c/f6/47/2cf647bf-a0a1-70df-0c62-deda0883d5fd/4660275385828.jpg/1000x1000bb.jpg",
+      "playsRank": 0,
+      "catalogOnly": true
+    },
+    {
+      "id": "catalog_899492b_playingtheangel",
+      "artist": "playingtheangel",
+      "artists": [
+        "playingtheangel"
+      ],
+      "isFeat": false,
+      "hasGuestFeat": false,
+      "title": "Девочка со спичками",
+      "album": "Амбивалентность",
+      "rarity": "rare",
+      "source": "other",
+      "previewUrl": "",
+      "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/2c/f6/47/2cf647bf-a0a1-70df-0c62-deda0883d5fd/4660275385828.jpg/1000x1000bb.jpg",
+      "artworkFallbackUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/2c/f6/47/2cf647bf-a0a1-70df-0c62-deda0883d5fd/4660275385828.jpg/1000x1000bb.jpg",
+      "playsRank": 0,
+      "catalogOnly": true
+    },
+    {
+      "id": "catalog_3dccd54_playingtheangel",
+      "artist": "playingtheangel",
+      "artists": [
+        "playingtheangel"
+      ],
+      "isFeat": false,
+      "hasGuestFeat": false,
+      "title": "Вернуть невозвратное",
+      "album": "Амбивалентность",
+      "rarity": "common",
+      "source": "other",
+      "previewUrl": "",
+      "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/2c/f6/47/2cf647bf-a0a1-70df-0c62-deda0883d5fd/4660275385828.jpg/1000x1000bb.jpg",
+      "artworkFallbackUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/2c/f6/47/2cf647bf-a0a1-70df-0c62-deda0883d5fd/4660275385828.jpg/1000x1000bb.jpg",
+      "playsRank": 0,
+      "catalogOnly": true
+    },
+    {
+      "id": "catalog_1701379_track",
+      "artist": "Три дня дождя",
+      "artists": [
+        "Три дня дождя"
+      ],
+      "isFeat": false,
+      "hasGuestFeat": false,
+      "title": "Интро",
+      "album": "У ЧАСТЬ ПЕРВАЯ",
+      "rarity": "common",
+      "source": "other",
+      "previewUrl": "",
+      "artworkUrl": "https://images.genius.com/be97eb12228e5001349ba113fc4eb66f.1000x1000x1.png",
+      "artworkFallbackUrl": "https://images.genius.com/be97eb12228e5001349ba113fc4eb66f.1000x1000x1.png",
+      "playsRank": 0,
+      "catalogOnly": true
+    },
+    {
+      "id": "catalog_dd1c498_track",
+      "artist": "Три дня дождя",
+      "artists": [
+        "Три дня дождя"
+      ],
+      "isFeat": false,
+      "hasGuestFeat": false,
+      "title": "Молодость моя",
+      "album": "У ЧАСТЬ ПЕРВАЯ",
+      "rarity": "mythic",
+      "source": "other",
+      "previewUrl": "",
+      "artworkUrl": "https://images.genius.com/be97eb12228e5001349ba113fc4eb66f.1000x1000x1.png",
+      "artworkFallbackUrl": "https://images.genius.com/be97eb12228e5001349ba113fc4eb66f.1000x1000x1.png",
+      "playsRank": 0,
+      "catalogOnly": true
+    },
+    {
+      "id": "catalog_138d5a6_track",
+      "artist": "Три дня дождя × Lida",
+      "artists": [
+        "Три дня дождя",
+        "Lida"
+      ],
+      "isFeat": true,
+      "hasGuestFeat": true,
+      "title": "Круглосуточный",
+      "album": "У ЧАСТЬ ПЕРВАЯ",
+      "rarity": "epic",
+      "source": "other",
+      "previewUrl": "",
+      "artworkUrl": "https://images.genius.com/be97eb12228e5001349ba113fc4eb66f.1000x1000x1.png",
+      "artworkFallbackUrl": "https://images.genius.com/be97eb12228e5001349ba113fc4eb66f.1000x1000x1.png",
+      "playsRank": 0,
+      "catalogOnly": true
+    },
+    {
+      "id": "catalog_e7318d1_track",
+      "artist": "Три дня дождя × LYRIQ",
+      "artists": [
+        "Три дня дождя",
+        "LYRIQ"
+      ],
+      "isFeat": true,
+      "hasGuestFeat": true,
+      "title": "Хорошо",
+      "album": "У ЧАСТЬ ПЕРВАЯ",
+      "rarity": "epic",
+      "source": "other",
+      "previewUrl": "",
+      "artworkUrl": "https://images.genius.com/be97eb12228e5001349ba113fc4eb66f.1000x1000x1.png",
+      "artworkFallbackUrl": "https://images.genius.com/be97eb12228e5001349ba113fc4eb66f.1000x1000x1.png",
+      "playsRank": 0,
+      "catalogOnly": true
+    },
+    {
+      "id": "catalog_303d9da_track",
+      "artist": "Три дня дождя × HOFMANNITA",
+      "artists": [
+        "Три дня дождя",
+        "HOFMANNITA"
+      ],
+      "isFeat": true,
+      "hasGuestFeat": true,
+      "title": "Безопасный",
+      "album": "У ЧАСТЬ ПЕРВАЯ",
+      "rarity": "rare",
+      "source": "other",
+      "previewUrl": "",
+      "artworkUrl": "https://images.genius.com/be97eb12228e5001349ba113fc4eb66f.1000x1000x1.png",
+      "artworkFallbackUrl": "https://images.genius.com/be97eb12228e5001349ba113fc4eb66f.1000x1000x1.png",
+      "playsRank": 0,
+      "catalogOnly": true
+    },
+    {
+      "id": "catalog_d3af4e8_track",
+      "artist": "Три дня дождя × Брутто",
+      "artists": [
+        "Три дня дождя",
+        "Брутто"
+      ],
+      "isFeat": true,
+      "hasGuestFeat": true,
+      "title": "Провода",
+      "album": "У ЧАСТЬ ПЕРВАЯ",
+      "rarity": "epic",
+      "source": "other",
+      "previewUrl": "",
+      "artworkUrl": "https://images.genius.com/be97eb12228e5001349ba113fc4eb66f.1000x1000x1.png",
+      "artworkFallbackUrl": "https://images.genius.com/be97eb12228e5001349ba113fc4eb66f.1000x1000x1.png",
+      "playsRank": 0,
+      "catalogOnly": true
+    },
+    {
+      "id": "catalog_f4120e7_track",
+      "artist": "Три дня дождя",
+      "artists": [
+        "Три дня дождя"
+      ],
+      "isFeat": false,
+      "hasGuestFeat": false,
+      "title": "Не смотри наверх",
+      "album": "У ЧАСТЬ ПЕРВАЯ",
+      "rarity": "rare",
+      "source": "other",
+      "previewUrl": "",
+      "artworkUrl": "https://images.genius.com/be97eb12228e5001349ba113fc4eb66f.1000x1000x1.png",
+      "artworkFallbackUrl": "https://images.genius.com/be97eb12228e5001349ba113fc4eb66f.1000x1000x1.png",
+      "playsRank": 0,
+      "catalogOnly": true
+    },
+    {
+      "id": "catalog_a021645_track",
+      "artist": "Три дня дождя",
+      "artists": [
+        "Три дня дождя"
+      ],
+      "isFeat": false,
+      "hasGuestFeat": false,
+      "title": "Кальций",
+      "album": "У ЧАСТЬ ВТОРАЯ",
+      "rarity": "epic",
+      "source": "other",
+      "previewUrl": "",
+      "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/9c/3b/44/9c3b440f-2b6b-eba9-368d-b6fc469e1fa9/cover.jpg/1000x1000bb.jpg",
+      "artworkFallbackUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/9c/3b/44/9c3b440f-2b6b-eba9-368d-b6fc469e1fa9/cover.jpg/1000x1000bb.jpg",
+      "playsRank": 0,
+      "catalogOnly": true
+    },
+    {
+      "id": "catalog_5c950e0_track",
+      "artist": "Три дня дождя",
+      "artists": [
+        "Три дня дождя"
+      ],
+      "isFeat": false,
+      "hasGuestFeat": false,
+      "title": "Отпуск в сентябре",
+      "album": "У ЧАСТЬ ВТОРАЯ",
+      "rarity": "rare",
+      "source": "other",
+      "previewUrl": "",
+      "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/9c/3b/44/9c3b440f-2b6b-eba9-368d-b6fc469e1fa9/cover.jpg/1000x1000bb.jpg",
+      "artworkFallbackUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/9c/3b/44/9c3b440f-2b6b-eba9-368d-b6fc469e1fa9/cover.jpg/1000x1000bb.jpg",
+      "playsRank": 0,
+      "catalogOnly": true
+    },
+    {
+      "id": "catalog_8bb104c_track",
+      "artist": "Три дня дождя × Копюшон Ноу Мо",
+      "artists": [
+        "Три дня дождя",
+        "Копюшон Ноу Мо"
+      ],
+      "isFeat": true,
+      "hasGuestFeat": true,
+      "title": "Не разлучит",
+      "album": "У ЧАСТЬ ВТОРАЯ",
+      "rarity": "epic",
+      "source": "other",
+      "previewUrl": "",
+      "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/9c/3b/44/9c3b440f-2b6b-eba9-368d-b6fc469e1fa9/cover.jpg/1000x1000bb.jpg",
+      "artworkFallbackUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/9c/3b/44/9c3b440f-2b6b-eba9-368d-b6fc469e1fa9/cover.jpg/1000x1000bb.jpg",
+      "playsRank": 0,
+      "catalogOnly": true
+    },
+    {
+      "id": "catalog_1e22215_track",
+      "artist": "Три дня дождя × Polovinka",
+      "artists": [
+        "Три дня дождя",
+        "Polovinka"
+      ],
+      "isFeat": true,
+      "hasGuestFeat": true,
+      "title": "Стардаст",
+      "album": "У ЧАСТЬ ВТОРАЯ",
+      "rarity": "epic",
+      "source": "other",
+      "previewUrl": "",
+      "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/9c/3b/44/9c3b440f-2b6b-eba9-368d-b6fc469e1fa9/cover.jpg/1000x1000bb.jpg",
+      "artworkFallbackUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/9c/3b/44/9c3b440f-2b6b-eba9-368d-b6fc469e1fa9/cover.jpg/1000x1000bb.jpg",
+      "playsRank": 0,
+      "catalogOnly": true
+    },
+    {
+      "id": "catalog_10789dc_track",
+      "artist": "Три дня дождя",
+      "artists": [
+        "Три дня дождя"
+      ],
+      "isFeat": false,
+      "hasGuestFeat": false,
+      "title": "Сорвёшься — пиши",
+      "album": "У ЧАСТЬ ВТОРАЯ",
+      "rarity": "rare",
+      "source": "other",
+      "previewUrl": "",
+      "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/9c/3b/44/9c3b440f-2b6b-eba9-368d-b6fc469e1fa9/cover.jpg/1000x1000bb.jpg",
+      "artworkFallbackUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/9c/3b/44/9c3b440f-2b6b-eba9-368d-b6fc469e1fa9/cover.jpg/1000x1000bb.jpg",
+      "playsRank": 0,
+      "catalogOnly": true
+    },
+    {
+      "id": "catalog_770e32d_track",
+      "artist": "Три дня дождя",
+      "artists": [
+        "Три дня дождя"
+      ],
+      "isFeat": false,
+      "hasGuestFeat": false,
+      "title": "Вены",
+      "album": "У ЧАСТЬ ВТОРАЯ",
+      "rarity": "rare",
+      "source": "other",
+      "previewUrl": "",
+      "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/9c/3b/44/9c3b440f-2b6b-eba9-368d-b6fc469e1fa9/cover.jpg/1000x1000bb.jpg",
+      "artworkFallbackUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/9c/3b/44/9c3b440f-2b6b-eba9-368d-b6fc469e1fa9/cover.jpg/1000x1000bb.jpg",
+      "playsRank": 0,
+      "catalogOnly": true
+    },
+    {
+      "id": "catalog_bfcd648_track",
+      "artist": "Три дня дождя",
+      "artists": [
+        "Три дня дождя"
+      ],
+      "isFeat": false,
+      "hasGuestFeat": false,
+      "title": "Позволь",
+      "album": "У ЧАСТЬ ВТОРАЯ",
+      "rarity": "rare",
+      "source": "other",
+      "previewUrl": "",
+      "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/9c/3b/44/9c3b440f-2b6b-eba9-368d-b6fc469e1fa9/cover.jpg/1000x1000bb.jpg",
+      "artworkFallbackUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/9c/3b/44/9c3b440f-2b6b-eba9-368d-b6fc469e1fa9/cover.jpg/1000x1000bb.jpg",
+      "playsRank": 0,
+      "catalogOnly": true
+    },
+    {
+      "id": "catalog_0264f2d_track",
+      "artist": "Три дня дождя",
+      "artists": [
+        "Три дня дождя"
+      ],
+      "isFeat": false,
+      "hasGuestFeat": false,
+      "title": "А утро",
+      "album": "У ЧАСТЬ ВТОРАЯ",
+      "rarity": "common",
+      "source": "other",
+      "previewUrl": "",
+      "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/9c/3b/44/9c3b440f-2b6b-eba9-368d-b6fc469e1fa9/cover.jpg/1000x1000bb.jpg",
+      "artworkFallbackUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/9c/3b/44/9c3b440f-2b6b-eba9-368d-b6fc469e1fa9/cover.jpg/1000x1000bb.jpg",
+      "playsRank": 0,
+      "catalogOnly": true
     }
   ]
 }
