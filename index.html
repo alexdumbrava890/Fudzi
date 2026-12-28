@@ -3739,6 +3739,10 @@
           const el = document.getElementById('globalErrorBanner');
           if (el) { el.textContent = 'Ошибка: ' + msg; el.style.display = 'block'; }
         }
+        function setTextSafe(id, value) {
+          const el = document.getElementById(id);
+          if (el) el.textContent = value;
+        }
 
         let toastTimer = null;
         function showToast(msg) {
@@ -5294,18 +5298,22 @@
           const validCount = state.trackPool.length;
           const featCount = state.trackPool.filter(t => t.isFeat).length;
 
-          document.getElementById('prePercent').textContent = pct + '%';
-          document.getElementById('preProgressFill').style.width = pct + '%';
-          document.getElementById('preTotalCount').textContent = `Загружено: ${validCount} треков`;
-          document.getElementById('preFeatsCount').textContent = `🤝 Фитов: ${featCount}`;
+          setTextSafe('prePercent', pct + '%');
+          const progressFill = document.getElementById('preProgressFill');
+          if (progressFill) progressFill.style.width = pct + '%';
+          setTextSafe('preTotalCount', `Загружено: ${validCount} треков`);
+          setTextSafe('preFeatsCount', `🤝 Фитов: ${featCount}`);
 
           const statusEl = document.getElementById('preStatusText');
-          if (customStatus) statusEl.textContent = customStatus;
-          else if (state.isLoading) statusEl.textContent = 'Загрузка общей базы tracks.json...';
-          else if (validCount > 0) statusEl.textContent = 'База tracks.json готова к открытию!';
-          else statusEl.textContent = 'База tracks.json не загружена';
+          if (statusEl) {
+            if (customStatus) statusEl.textContent = customStatus;
+            else if (state.isLoading) statusEl.textContent = 'Загрузка общей базы tracks.json...';
+            else if (validCount > 0) statusEl.textContent = 'База tracks.json готова к открытию!';
+            else statusEl.textContent = 'База tracks.json не загружена';
+          }
 
-          document.getElementById('preArtistsGrid').innerHTML = ARTISTS.map(a => {
+          const artistsGrid = document.getElementById('preArtistsGrid');
+          if (artistsGrid) artistsGrid.innerHTML = ARTISTS.map(a => {
             const st = state.artistStatus[a] || { status: 'wait', count: 0 };
             let badge = '⏳', bCls = 'loading', cCls = '';
             if (st.status === 'done') { badge = '✓ ' + st.count; bCls = 'ok'; cCls = 'done'; }
@@ -5315,12 +5323,15 @@
 
           const enterBtn = document.getElementById('enterCalendarBtn');
           const ready = !state.isLoading && validCount > 0;
-          enterBtn.disabled = !ready;
-          enterBtn.textContent = ready ? 'Войти в календарь 🎄' : (state.isLoading ? 'Загрузка tracks.json...' : 'База tracks.json недоступна');
+          if (enterBtn) {
+            enterBtn.disabled = !ready;
+            enterBtn.textContent = ready ? 'Войти в календарь 🎄' : (state.isLoading ? 'Загрузка tracks.json...' : 'База tracks.json недоступна');
+          }
 
           const refBtn = document.getElementById('refreshPoolBtn');
           if (refBtn) refBtn.classList.toggle('hidden', state.isLoading || validCount === 0);
-          document.getElementById('preErrorBox').classList.toggle('hidden', state.isLoading || validCount > 0);
+          const preErrorBox = document.getElementById('preErrorBox');
+          if (preErrorBox) preErrorBox.classList.toggle('hidden', state.isLoading || validCount > 0);
         }
 
         /* =====================================================================
@@ -5599,10 +5610,10 @@
           if (banner) {
             if (nextDay !== null) {
               banner.classList.remove('hidden');
-              document.getElementById('reminderTitle').textContent = `✨ Карта дня ${nextDay} ещё не открыта!`;
-              document.getElementById('reminderSub').textContent = WEEKEND_BONUS_DAYS.has(nextDay)
+              setTextSafe('reminderTitle', `✨ Карта дня ${nextDay} ещё не открыта!`);
+              setTextSafe('reminderSub', WEEKEND_BONUS_DAYS.has(nextDay)
                 ? '★ День с шансом на Уникальную карту (極)!'
-                : 'Нажми, чтобы открыть табличку Эма';
+                : 'Нажми, чтобы открыть табличку Эма');
               document.getElementById('reminderOpenBtn').dataset.day = String(nextDay);
             } else {
               banner.classList.add('hidden');
@@ -5772,9 +5783,9 @@
            10. RENDER VIEWS
            ===================================================================== */
         function renderHeaderStats() {
-          document.getElementById('openedCount').textContent = String(Object.keys(state.openedDays).length);
-          document.getElementById('tokensCount').textContent = String(state.tokens);
-          document.getElementById('starsCount').textContent = String(state.stars);
+          setTextSafe('openedCount', String(Object.keys(state.openedDays).length));
+          setTextSafe('tokensCount', String(state.tokens));
+          setTextSafe('starsCount', String(state.stars));
         }
 
         function renderCalendarGrid() {
@@ -6301,7 +6312,7 @@
           const chipsBar = document.getElementById('collectionRarityChips');
           const grid = document.getElementById('collectionGrid');
           const all = getAllOwnedCards();
-          document.getElementById('collectionTotalBadge').textContent = `${all.length} карт`;
+          setTextSafe('collectionTotalBadge', `${all.length} карт`);
 
           const filters = [
             { k: 'all', label: `Все (${all.length})` },
@@ -6393,7 +6404,7 @@
           updateFirebaseStatusUI();
           const maxTrades = getDailyTradeLimit();
           const left = Math.max(0, maxTrades - state.tradesToday);
-          document.getElementById('tradeLimitBadge').textContent = `${left}/${maxTrades} сегодня${maxTrades > 3 ? ' 🌱' : ''}`;
+          setTextSafe('tradeLimitBadge', `${left}/${maxTrades} сегодня${maxTrades > 3 ? ' 🌱' : ''}`);
 
           const lockedUids = getLockedOutgoingUids();
           const select = document.getElementById('tradeCardSelect');
@@ -6424,7 +6435,7 @@
           }
           updateTradeStagePreview(activeTradeUid);
 
-          document.getElementById('incomingTradesBadge').textContent = String(state.incomingTrades.length);
+          setTextSafe('incomingTradesBadge', String(state.incomingTrades.length));
           const list = document.getElementById('incomingTradesList');
           if (!state.incomingTrades.length) {
             list.innerHTML = '<div class="panel-sub" style="margin-bottom:0;">Входящих заявок пока нет. Вставьте код <code>FUJI-OFFER-...</code> от друга в поле выше.</div>';
@@ -6829,8 +6840,8 @@
 
         function renderProfile() {
           const all = getAllOwnedCards();
-          document.getElementById('profileDisplayName').textContent = state.myDisplayName || 'Игрок Фудзиямы';
-          document.getElementById('profileUsernameText').textContent = state.myUsername || '@username не задан';
+          setTextSafe('profileDisplayName', state.myDisplayName || 'Игрок Фудзиямы');
+          setTextSafe('profileUsernameText', state.myUsername || '@username не задан');
           document.getElementById('profileUsernameInput').value = state.myUsername || '';
           const avEl = document.getElementById('profileAvatar');
           const resetAvBtn = document.getElementById('resetProfileAvatarBtn');
@@ -6855,11 +6866,11 @@
             statusEl.textContent = '⚠️ Пароль не задан — создайте его для принятия обменов';
           }
 
-          document.getElementById('sumOpened').textContent = String(Object.keys(state.openedDays).length);
-          document.getElementById('sumTokens').textContent = String(state.tokens);
-          document.getElementById('sumStars').textContent = String(state.stars);
-          document.getElementById('sumTotalCards').textContent = String(all.length);
-          document.getElementById('sumFeatsCount').textContent = String(all.filter(c => c.isFeat).length);
+          setTextSafe('sumOpened', String(Object.keys(state.openedDays).length));
+          setTextSafe('sumTokens', String(state.tokens));
+          setTextSafe('sumStars', String(state.stars));
+          setTextSafe('sumTotalCards', String(all.length));
+          setTextSafe('sumFeatsCount', String(all.filter(c => c.isFeat).length));
 
           const rCounts = { unique: 0, mythic: 0, legendary: 0, epic: 0, rare: 0, common: 0 };
           const aCounts = {};
@@ -7410,7 +7421,7 @@
           const modal=document.getElementById('gachaRevealModal'); if(!modal)return;
           const stage=document.getElementById('gachaRevealStage');
           stage.innerHTML='<div class="gacha-vinyl"><span>♫</span></div><div class="gacha-loading">Ищем твою новую находку…</div>';
-          document.getElementById('gachaRevealCaption').textContent=caption||'Каждая песня — новая история.';
+          setTextSafe('gachaRevealCaption', caption||'Каждая песня — новая история.');
           modal.classList.remove('hidden'); modal.setAttribute('aria-hidden','false'); document.body.classList.add('gacha-open');
           clearTimeout(window.__gachaRevealTimer);
           window.__gachaRevealTimer=setTimeout(()=>{
@@ -7523,7 +7534,7 @@
             const weighted=pool.map(i=>({i,w:({common:42,rare:28,epic:18,legendary:9,mythic:3,unique:1}[AMBI_TRACKS[i][2]])}));let roll=Math.random()*weighted.reduce((a,x)=>a+x.w,0);chosen=weighted[0].i;for(const x of weighted){roll-=x.w;if(roll<=0){chosen=x.i;break;}}
             const t=AMBI_TRACKS[chosen],need=AMBI_NEED[t[2]],gain=1+(Math.random()<.22?1:0);state.ambivalenceFragments[chosen]=Math.min(need,ambiFrags(chosen)+gain);const have=ambiFrags(chosen);if(have>=need){ambiUnlock(chosen);results.push({title:t[0],rarity:GACHA_RARITIES.find(r=>r.key===t[2]),detail:`Песня открыта (${have}/${need})`});}else results.push({title:t[0],rarity:GACHA_RARITIES.find(r=>r.key===t[2]),detail:`+${gain} осколок (${have}/${need})`});
           }
-          document.getElementById('ambiPullResult').textContent=`Получено находок: ${results.length}. Гарант: ${pityCount('ambi')}/80.`;
+          setTextSafe('ambiPullResult', `Получено находок: ${results.length}. Гарант: ${pityCount('ambi')}/80.`);
           openGachaWindow(results,'Амбивалентность · результат крутки');saveAllState();updatePityUI('ambi');renderAmbiBanner();renderAllTddGacha();renderHeaderStats();triggerHaptic('success');
         }
         document.getElementById('ambiPullCoin')?.addEventListener('click',()=>ambiPull(1,'coin'));
@@ -7797,9 +7808,9 @@
           if (!state.playingTrack) { mp.classList.add('hidden'); return; }
           mp.classList.remove('hidden');
           document.getElementById('mpCover').src = state.playingTrack.artworkUrl;
-          document.getElementById('mpTitle').textContent = state.playingTrack.title;
-          document.getElementById('mpArtist').textContent = state.playingTrack.artist;
-          document.getElementById('mpPlayBtn').textContent = isAnyAudioPlaying() ? '⏸' : '▶';
+          setTextSafe('mpTitle', state.playingTrack.title);
+          setTextSafe('mpArtist', state.playingTrack.artist);
+          setTextSafe('mpPlayBtn', isAnyAudioPlaying() ? '⏸' : '▶');
         }
 
         function stopAudio(hideMini) {
@@ -7833,7 +7844,7 @@
             if (webAudioCtx.state === 'suspended') webAudioCtx.resume().catch(() => {});
 
             isSynthPlaying = true;
-            document.getElementById('tmPlayBtn').textContent = '⏸';
+            setTextSafe('tmPlayBtn', '⏸');
             setAudioStatusText('Атмосферная тема Фудзи • 30 сек');
             updateMiniPlayerUI();
 
@@ -7853,15 +7864,15 @@
               const elapsed = (Date.now() - startTime) / 1000;
               if (elapsed >= 30) {
                 stopSynthFallback();
-                document.getElementById('tmPlayBtn').textContent = '▶';
+                setTextSafe('tmPlayBtn', '▶');
                 document.getElementById('tmSeekBar').value = '0';
                 document.getElementById('mpBarFill').style.width = '0%';
                 updateMiniPlayerUI();
                 return;
               }
               const pct = Math.min(100, Math.round((elapsed / 30) * 100));
-              document.getElementById('tmCurTime').textContent = formatSec(elapsed);
-              document.getElementById('tmDurTime').textContent = '0:30';
+              setTextSafe('tmCurTime', formatSec(elapsed));
+              setTextSafe('tmDurTime', '0:30');
               document.getElementById('tmSeekBar').value = String(pct);
               document.getElementById('mpBarFill').style.width = pct + '%';
 
@@ -8103,20 +8114,20 @@
         // Error recovery is handled strictly inside tryPlayUrlOnMainAudio -> selfHealAndPlay
         // to avoid duplicate parallel play attempts killing each other.
         audioEl.addEventListener('playing', () => {
-          document.getElementById('tmPlayBtn').textContent = '⏸';
+          setTextSafe('tmPlayBtn', '⏸');
           setAudioStatusText('Официальное аудио • 30 сек');
           updateMiniPlayerUI();
         });
         audioEl.addEventListener('play', () => {
-          document.getElementById('tmPlayBtn').textContent = '⏸';
+          setTextSafe('tmPlayBtn', '⏸');
           updateMiniPlayerUI();
         });
         audioEl.addEventListener('pause', () => {
-          document.getElementById('tmPlayBtn').textContent = '▶';
+          setTextSafe('tmPlayBtn', '▶');
           updateMiniPlayerUI();
         });
         audioEl.addEventListener('ended', () => {
-          document.getElementById('tmPlayBtn').textContent = '▶';
+          setTextSafe('tmPlayBtn', '▶');
           document.getElementById('tmSeekBar').value = '0';
           document.getElementById('mpBarFill').style.width = '0%';
           updateMiniPlayerUI();
@@ -8125,8 +8136,8 @@
           const dur = (audioEl.duration && isFinite(audioEl.duration)) ? audioEl.duration : 30;
           const cur = audioEl.currentTime || 0;
           const pct = Math.min(100, Math.round((cur / dur) * 100));
-          document.getElementById('tmCurTime').textContent = formatSec(cur);
-          document.getElementById('tmDurTime').textContent = formatSec(dur);
+          setTextSafe('tmCurTime', formatSec(cur));
+          setTextSafe('tmDurTime', formatSec(dur));
           document.getElementById('tmSeekBar').value = String(pct);
           document.getElementById('mpBarFill').style.width = pct + '%';
         });
@@ -8157,7 +8168,7 @@
           state.currentTrack = track;
           const r = RARITIES[track.rarity] || RARITIES.common;
 
-          document.getElementById('tmDayBadge').textContent = day ? `${day} Декабря` : 'Коллекция';
+          setTextSafe('tmDayBadge', day ? `${day} Декабря` : 'Коллекция');
           const rb = document.getElementById('tmRarityBadge');
           rb.textContent = `${r.kanji} ${r.name}`;
           rb.style.borderColor = r.color;
@@ -8172,24 +8183,24 @@
           img.onerror = () => { if (track.artworkFallbackUrl && img.src !== track.artworkFallbackUrl) img.src = track.artworkFallbackUrl; };
           img.src = track.artworkUrl;
 
-          document.getElementById('tmTitle').textContent = track.title;
-          document.getElementById('tmArtist').textContent = track.artist;
-          document.getElementById('tmQuote').textContent = r.quotes[((day || 1) + track.title.length) % r.quotes.length];
-          document.getElementById('tmChance').textContent = track.rarity === 'unique'
+          setTextSafe('tmTitle', track.title);
+          setTextSafe('tmArtist', track.artist);
+          setTextSafe('tmQuote', r.quotes[((day || 1) + track.title.length) % r.quotes.length]);
+          setTextSafe('tmChance', track.rarity === 'unique'
             ? 'Уникальная карта • Нельзя обменять'
-            : `Шанс: ${r.chance}% • Награда: +${r.tokens} 🪙`;
+            : `Шанс: ${r.chance}% • Награда: +${r.tokens} 🪙`);
 
           const ymUrl = getYandexMusicUrl(track.artist, track.title);
           document.getElementById('ymLinkBtn').href = ymUrl;
           const tmYmActionBtn = document.getElementById('tmYmActionBtn');
           if (tmYmActionBtn) tmYmActionBtn.href = ymUrl;
-          document.getElementById('tmYandexSub').textContent = `${track.artist} — ${track.title}`;
+          setTextSafe('tmYandexSub', `${track.artist} — ${track.title}`);
 
           const isSamePlaying = state.playingTrack && state.playingTrack.id === track.id && isAnyAudioPlaying();
-          document.getElementById('tmPlayBtn').textContent = isSamePlaying ? '⏸' : '▶';
+          setTextSafe('tmPlayBtn', isSamePlaying ? '⏸' : '▶');
           if (!isSamePlaying) {
-            document.getElementById('tmCurTime').textContent = '0:00';
-            document.getElementById('tmDurTime').textContent = '0:30';
+            setTextSafe('tmCurTime', '0:00');
+            setTextSafe('tmDurTime', '0:30');
             document.getElementById('tmSeekBar').value = '0';
             setAudioStatusText('Официальное аудио • Нажмите ▶');
           }
@@ -8228,7 +8239,7 @@
           });
 
           filtered.sort(compareByRarity);
-          document.getElementById('catCount').textContent = String(filtered.length);
+          setTextSafe('catCount', String(filtered.length));
           if (!filtered.length) {
             list.innerHTML = '<div style="text-align:center; padding:22px; color:#94a3b8; font-size:12.5px;">Ничего не найдено</div>';
             return;
@@ -9052,9 +9063,9 @@
               vpAvEl.textContent = String(dispName || uname).replace(/^@/, '').slice(0, 1).toUpperCase();
             }
           }
-          document.getElementById('vpDisplayName').textContent = dispName;
-          document.getElementById('vpUsername').textContent = uname;
-          document.getElementById('vpOpenedBadge').textContent = `${Number(prof.o) || 0}/31`;
+          setTextSafe('vpDisplayName', dispName);
+          setTextSafe('vpUsername', uname);
+          setTextSafe('vpOpenedBadge', `${Number(prof.o) || 0}/31`);
           const vpDesiredBox = document.getElementById('vpDesiredCardBox');
           if (vpDesiredBox) {
             const wishT = prof.dc ? state.trackPool.find(t => t.id === prof.dc) : null;
@@ -9085,10 +9096,10 @@
             vpFriendBtn.style.borderColor = alreadyFriend ? 'rgba(251,113,133,0.55)' : '#34d399';
             vpFriendBtn.style.color = alreadyFriend ? '#fda4af' : '#6ee7b7';
           }
-          document.getElementById('vpTokens').textContent = String(Number(prof.tk) || 0);
-          document.getElementById('vpStars').textContent = String(Number(prof.st) || 0);
-          document.getElementById('vpTotalCards').textContent = String(Number(prof.tc) || 0);
-          document.getElementById('vpFeats').textContent = String(Number(prof.ft) || 0);
+          setTextSafe('vpTokens', String(Number(prof.tk) || 0));
+          setTextSafe('vpStars', String(Number(prof.st) || 0));
+          setTextSafe('vpTotalCards', String(Number(prof.tc) || 0));
+          setTextSafe('vpFeats', String(Number(prof.ft) || 0));
 
           const rc = Array.isArray(prof.rc) ? prof.rc : [0, 0, 0, 0, 0, 0];
           const rKeys = ['unique', 'mythic', 'legendary', 'epic', 'rare', 'common'];
@@ -9151,9 +9162,9 @@
           const r = RARITIES[track.rarity] || RARITIES.common;
 
           document.getElementById('vpctCover').src = track.artworkUrl || '';
-          document.getElementById('vpctOwner').textContent = `Карта игрока ${uname}`;
-          document.getElementById('vpctTitle').textContent = track.title;
-          document.getElementById('vpctArtist').textContent = track.artist;
+          setTextSafe('vpctOwner', `Карта игрока ${uname}`);
+          setTextSafe('vpctTitle', track.title);
+          setTextSafe('vpctArtist', track.artist);
           const rEl = document.getElementById('vpctRarity');
           rEl.textContent = `${r.kanji} ${r.name}${track.isFeat ? ' • 🤝 Фит' : ''}`;
           rEl.style.color = r.color;
@@ -9670,7 +9681,7 @@
             } else {
               document.getElementById('tradeAckSummary').innerHTML =
                 `Вы получили <b>${escapeHTML(incomingTrack.artist)} — ${escapeHTML(incomingTrack.title)}</b> и <b>+250 🪙</b>!<br>Взамен передана: <b>${escapeHTML(myCard.artist)} — ${escapeHTML(myCard.title)}</b>.`;
-              document.getElementById('tradeAckCodePreview').textContent = ackCode;
+              setTextSafe('tradeAckCodePreview', ackCode);
               openModalById('tradeAckModal');
             }
           } finally {
@@ -9707,7 +9718,7 @@
             if (isRealTelegramWebApp() && tg && typeof tg.openTelegramLink === 'function') { tg.openTelegramLink(tgHref); return; }
           } catch (e) {}
           currentSharePayload = { title: title || 'Путь к Фудзияме', text: shareText, url: safeUrl };
-          document.getElementById('sharePreviewText').textContent = shareText;
+          setTextSafe('sharePreviewText', shareText);
           document.getElementById('shareTgDirectLink').href = tgHref;
           openModalById('shareModal');
         }
@@ -9862,12 +9873,12 @@
           const p = state.treeProfile || {};
           const artist = p.favoriteArtist;
           treeSetImage('treeArtistAvatar', 'treeArtistPh', artist && artist.picture, artist ? String(artist.name || '★').slice(0, 1).toUpperCase() : '★');
-          document.getElementById('treeArtistLabel').textContent = artist ? artist.name : 'Любимый артист';
+          setTextSafe('treeArtistLabel', artist ? artist.name : 'Любимый артист');
 
           const own = p.ownChannel;
           treeSetImage('treeOwnAvatar', 'treeOwnPh', own && own.avatar, own ? String(own.title || '🏮').replace(/^@/, '').slice(0, 1).toUpperCase() : '🏮');
-          document.getElementById('treeOwnName').textContent = own ? own.title : 'Твой канал';
-          document.getElementById('treeOwnHandle').textContent = own ? (own.handle || own.url) : 'Добавь ссылку';
+          setTextSafe('treeOwnName', own ? own.title : 'Твой канал');
+          setTextSafe('treeOwnHandle', own ? (own.handle || own.url) : 'Добавь ссылку');
 
           (p.sideChannels || [null, null]).forEach((ch, i) => {
             treeSetImage('treeSideAvatar' + i, 'treeSidePh' + i, ch && ch.avatar, ch ? String(ch.title || '❄').replace(/^@/, '').slice(0, 1).toUpperCase() : '❄️');
@@ -11437,7 +11448,7 @@ ${url}
             playRequestToken++;
             stopSynthFallback();
             audioEl.pause();
-            document.getElementById('tmPlayBtn').textContent = '▶';
+            setTextSafe('tmPlayBtn', '▶');
             updateMiniPlayerUI();
           } else {
             if (!audioEl.getAttribute('src')) playTrackPreviewSync(state.playingTrack);
@@ -11456,7 +11467,7 @@ ${url}
             playRequestToken++;
             stopSynthFallback();
             audioEl.pause();
-            document.getElementById('tmPlayBtn').textContent = '▶';
+            setTextSafe('tmPlayBtn', '▶');
             updateMiniPlayerUI();
           }
         });
