@@ -5658,8 +5658,28 @@
           return Math.random();
         }
 
+        function isAlbumBannerTrackForCalendar(track) {
+          if (!track) return false;
+          const title = normalizeCompact(cleanTrackTitle(track.title));
+          if (!title) return false;
+          // Tracks featured in album banners are obtained only through banner pulls
+          // or direct banner unlocks, never as random calendar rewards.
+          const bannerTitles = new Set();
+          (typeof AMBI_TRACKS !== 'undefined' ? AMBI_TRACKS : []).forEach(item => {
+            if (item && item[0]) bannerTitles.add(normalizeCompact(cleanTrackTitle(item[0])));
+          });
+          if (typeof TDD_ALBUMS !== 'undefined') {
+            Object.values(TDD_ALBUMS).forEach(album => {
+              (album && Array.isArray(album.tracks) ? album.tracks : []).forEach(name => {
+                if (name) bannerTitles.add(normalizeCompact(cleanTrackTitle(name)));
+              });
+            });
+          }
+          return bannerTitles.has(title);
+        }
+
         function pickTrackForDay(day, excludeIds) {
-          const pool = state.trackPool.filter(hasValidMedia);
+          const pool = state.trackPool.filter(t => hasValidMedia(t) && !isAlbumBannerTrackForCalendar(t));
           if (!pool.length) return null;
 
           const usedIds = new Set(Object.values(state.openedDays).map(t => t.id));
