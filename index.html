@@ -7495,7 +7495,7 @@
           const coin=document.getElementById('ambiCoins'),star=document.getElementById('ambiStars'),owned=document.getElementById('ambiOwnedCount');
           const list=document.getElementById('ambiTracklist'),shop=document.getElementById('ambiShop');
           if(!coin||!owned||!list||!shop)return;
-          coin.textContent=String(state.tokens||0);star.textContent=String(state.stars||0);
+          coin.textContent=String(state.tokens||0);if(star)star.textContent=String(state.stars||0);
           owned.textContent=String(new Set(state.ambivalenceOwned||[]).size);
           const ticketCount=document.getElementById('ambiTicketCount');if(ticketCount)ticketCount.textContent=String(state.ambivalenceTickets||0);
           list.innerHTML=AMBI_TRACKS.map((t,i)=>{
@@ -7625,7 +7625,7 @@
           const a=TDD_ALBUMS[key],owned=state[a.ownedKey]||[],frags=state[a.fragmentsKey]||{};
           const count=document.querySelector(`[data-tdd-owned-count="${key}"]`),coin=document.querySelector(`[data-tdd-coins="${key}"]`),star=document.querySelector(`[data-tdd-stars="${key}"]`),collection=document.querySelector(`[data-tdd-collection="${key}"]`),shop=document.querySelector(`[data-tdd-shop="${key}"]`);
           if(!count||!collection||!shop)return;
-          count.textContent=String(new Set(owned).size);coin.textContent=String(state.tokens||0);star.textContent=String(state.stars||0);
+          count.textContent=String(new Set(owned).size);if(coin)coin.textContent=String(state.tokens||0);if(star)star.textContent=String(state.stars||0);
           collection.innerHTML=a.tracks.map((name,i)=>{const have=Math.min(TDD_NEED,Number(frags[i])||0),done=tddOwned(key,i),pct=Math.round(have/TDD_NEED*100);return `<div class="ambi-track-row ${done?'owned':''}" style="display:block;padding:9px"><div style="display:flex;justify-content:space-between;gap:8px"><b>${done?'✓':(i+1)+'.'} ${escapeHTML(name)}${TDD_FEATS[name]?` <small>feat. ${escapeHTML(TDD_FEATS[name])}</small>`:''} ${tddRarityTag(key,i)}</b><span>${done?'Открыто':'Осколки'}</span></div><div style="height:6px;background:#1e293b;border-radius:8px;margin:7px 0;overflow:hidden"><div style="height:100%;width:${done?100:pct}%;background:linear-gradient(90deg,#38bdf8,#c084fc)"></div></div><small>${done?'Песня открыта':`${have}/${TDD_NEED} осколков`}</small></div>`}).join('');
           shop.innerHTML=a.tracks.map((name,i)=>{const done=tddOwned(key,i);return `<div class="ambi-track-row" style="display:block;padding:9px"><div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-width:0;margin-bottom:9px"><span style="min-width:0;overflow-wrap:anywhere">${i+1}. ${escapeHTML(name)}${TDD_FEATS[name]?` <small>feat. ${escapeHTML(TDD_FEATS[name])}</small>`:''}</span>${tddRarityTag(key,i)}</div><div style="display:flex;align-items:center;justify-content:flex-start;gap:7px;flex-wrap:wrap;width:100%"><button class="ambi-pull-btn" data-tdd-buy="${key}" data-index="${i}" data-currency="coin" ${done?'disabled':''}>${done?'Открыто':'9 000 🪙'}</button><button class="ambi-pull-btn secondary" data-tdd-buy="${key}" data-index="${i}" data-currency="star" ${done?'disabled':''}>${done?'✓':`${TDD_STAR_PRICE[tddRarity(key,i)]} ⭐`}</button></div></div>`}).join('');
         }
@@ -7647,7 +7647,7 @@
             if(next%10===0){if(Math.random()<.01){tddUnlock(key,i);out.push({title:a.tracks[i],rarity,detail:'1% · эпическая карта открыта целиком'});}else{const gain=2;obj[i]=Math.min(TDD_NEED,tddFrags(key,i)+gain);if(obj[i]>=TDD_NEED){tddUnlock(key,i);out.push({title:a.tracks[i],rarity,detail:'ГАРАНТ 10 КРУТОК · эпическая песня открыта'});}else out.push({title:a.tracks[i],rarity,detail:`ГАРАНТ 10 КРУТОК · эпический осколок +${gain} (${tddFrags(key,i)}/${TDD_NEED})`});}continue;}
             const gain=1+(Math.random()<.22?1:0);obj[i]=Math.min(TDD_NEED,tddFrags(key,i)+gain);if(obj[i]>=TDD_NEED){tddUnlock(key,i);out.push({title:a.tracks[i],rarity,detail:`Песня открыта (${tddFrags(key,i)}/${TDD_NEED})`});}else out.push({title:a.tracks[i],rarity,detail:`+${gain} осколок (${tddFrags(key,i)}/${TDD_NEED})`});
           }
-          const result=document.querySelector(`[data-tdd-result="${key}"]`);result.textContent=`Получено находок: ${out.length}. Гарант: ${pityCount(key)}/80.`;
+          const result=document.querySelector(`[data-tdd-result="${key}"]`);if(result)result.textContent=`Получено находок: ${out.length}. Гарант: ${pityCount(key)}/80.`;
           openGachaWindow(out,`${key==='tdd2'?'Три дня дождя · У: Часть вторая':'Три дня дождя · У: Часть первая'}`);saveAllState();updatePityUI(key);renderTddGacha(key);renderHeaderStats();triggerHaptic('success');
         }
         document.addEventListener('click',e=>{const pull=e.target.closest('[data-tdd-pull]');if(pull){tddPull(pull.dataset.tddPull,Number(pull.dataset.count),pull.dataset.currency);return;}const toggle=e.target.closest('[data-tdd-toggle]');if(toggle){document.querySelector(`[data-tdd-collection="${toggle.dataset.tddToggle}"]`)?.classList.toggle('open');return;}const buy=e.target.closest('[data-tdd-buy]');if(buy){const key=buy.dataset.tddBuy,i=Number(buy.dataset.index),cur=buy.dataset.currency,a=TDD_ALBUMS[key];if(!a||!Number.isInteger(i)||!a.tracks[i]||tddOwned(key,i))return;if(cur==='star'){purchaseBannerTrackWithStars(key,i,buy);return;}const price=9000,bal=Number(state.tokens)||0;if(bal<price){showToast(`Нужно ${price.toLocaleString('ru-RU')} монет`);return;}state.tokens-=price;tddUnlock(key,i);saveAllState();renderTddGacha(key);renderHeaderStats();openGachaWindow([{title:a.tracks[i],detail:'Новая песня открыта и добавлена в коллекцию'}],`${key==='tdd2'?'Три дня дождя · У: Часть вторая':'Три дня дождя · У: Часть первая'} · новая песня`);}});
@@ -9882,12 +9882,12 @@
 
           (p.sideChannels || [null, null]).forEach((ch, i) => {
             treeSetImage('treeSideAvatar' + i, 'treeSidePh' + i, ch && ch.avatar, ch ? String(ch.title || '❄').replace(/^@/, '').slice(0, 1).toUpperCase() : '❄️');
-            document.getElementById('treeSideName' + i).textContent = ch ? ch.title : 'Любимый канал';
-            document.getElementById('treeSideHandle' + i).textContent = ch ? (ch.handle || ch.url) : (i ? 'Справа' : 'Слева');
+            const sideName=document.getElementById('treeSideName' + i);if(sideName)sideName.textContent = ch ? ch.title : 'Любимый канал';
+            const sideHandle=document.getElementById('treeSideHandle' + i);if(sideHandle)sideHandle.textContent = ch ? (ch.handle || ch.url) : (i ? 'Справа' : 'Слева');
           });
 
           const tracks = Array.isArray(p.favoriteTracks) ? p.favoriteTracks.slice(0, 4) : [];
-          document.getElementById('treeFavoriteTracks').innerHTML = Array.from({length:4}, (_,i) => {
+          const favoriteTracksEl=document.getElementById('treeFavoriteTracks');if(favoriteTracksEl)favoriteTracksEl.innerHTML = Array.from({length:4}, (_,i) => {
             const t = tracks[i];
             return `<div class="tree-track-mini" style="position:relative;">${t && t.cover ? `<img src="${escapeHTML(t.cover)}" alt="" onerror="this.outerHTML='<div class=&quot;tree-cover-placeholder&quot;>♫</div>'">` : `<div class="tree-cover-placeholder">${t ? '♫' : '✧'}</div>`}<b>${t ? escapeHTML(t.title) : 'Трек №' + (i+1)}</b><span>${t ? escapeHTML(t.artist) : 'Выбери песню'}</span>${t ? `<button type="button" data-tree-remove-track="${i}" aria-label="Убрать трек" style="position:absolute;right:2px;top:2px;background:#111827ee;border:1px solid #fbbf24;color:#fef08a;border-radius:50%;width:18px;height:18px;font-size:12px;line-height:16px;">×</button>` : ''}</div>`;
           }).join('');
